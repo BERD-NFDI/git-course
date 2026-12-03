@@ -1,0 +1,5 @@
+## U3 Slides {.unnumbered}
+
+- 3.1 What is GitHub? [[slides]](slides/3.1-what_is_github.html)
+- 3.2 Synching Changes [[slides]](slides/3.2-synching_changes.html)
+- 3.3 Markdown [[slides]](slides/3.3-markdown.html)

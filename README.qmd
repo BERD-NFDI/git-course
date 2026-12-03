@@ -2,16 +2,6 @@
 title: "Introduction to `git`"
 author: "Jan Simson"
 format:
-  html:
-    subtitle: "Course Materials for a One-Day Workshop"
-    toc: true
-    output-file: index.html
-    theme: cosmo
-    code-links:
-      - text: Repository
-        href: https://github.com/jansim/intro-to-git
-        icon: github
-        target: _blank
   gfm:
     toc: false
     output-file: README.md
@@ -49,7 +39,7 @@ This repository contains the course materials for a one-day workshop titled "Dat
   - 4.2 Final Notes [[slides]](https://simson.io/intro-to-git/slides/4.2-final_notes.html)
   - *Outro*
 
-- Bonus Practical [[slides]](https://simson.io/intro-to-git/6.0-bonus-practical.html)
+- Bonus Practical [[slides]](https://simson.io/intro-to-git/slides/6.0-bonus-practical.html)
 
 <!-- *: Since they have to be manually generated, the PDF version of slides may be slightly outdated. Please refer to [this guide](https://revealjs.com/pdf-export/), on how to export your own PDF version from the online slides. -->
 

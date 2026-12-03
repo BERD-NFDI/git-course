@@ -1,0 +1,6 @@
+## U4 Slides {.unnumbered}
+
+- 4.1 Advanced GitHub [[slides]](slides/4.1-advanced_github.html)
+- 4.2 Final Notes [[slides]](slides/4.2-final_notes.html)
+- 5.0 Outro [[slides]](slides/5.0-outro.html)
+- Bonus Practical [[slides]](slides/6.0-bonus-practical.html)

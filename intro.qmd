@@ -1,0 +1,20 @@
+# Introduction {.unnumbered}
+
+Welcome to the course "Never Lose Your Work (Again): An Introduction to Git for Beginners".
+
+BERD Academy is part of BERD\@NFDI; funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) -- 460037581
+
+If not indicated otherwise, the contents of this course which were created by the instructor are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). For resources where the instructor does not own the copyright, other licenses may apply.
+
+## Format
+
+- **Unit 1: Introduction & Basics.** What `git` is, how it works and how to track changes to your files.
+- **Unit 2: Branches & More.** Ignoring files, travelling through the history of a repository and working with branches and merges.
+- **Unit 3: Collaboration via GitHub.** What GitHub is, how to synchronise changes with it and how to write Markdown.
+- **Unit 4: Advanced GitHub & Beyond.** Advanced GitHub features, final notes and a bonus practical.
+
+👨‍💻 After the course, you are **tasked with a transfer assignment** to apply the course's contents.
+
+## About the Instructor
+
+[Jan Simson](https://simson.io/) is a Postdoctoral Researcher in Statistics at the University of Mannheim and LMU Munich. His research focuses on improving reliability and fairness of AI and machine learning systems. Trained as a software developer before turning to research, he is committed to open science and open source software and regularly teaches workshops on git in University and professional settings. He is a teacher with the [Digital Research Academy](https://digital-research.academy/) and a trained instructor for the [Carpentries](https://carpentries.org/).

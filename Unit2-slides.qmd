@@ -1,0 +1,5 @@
+## U2 Slides {.unnumbered}
+
+- 2.1 .gitignore [[slides]](slides/2.1-gitignore.html)
+- 2.2 History [[slides]](slides/2.2-history.html)
+- 2.3 Branches & Merging [[slides]](slides/2.3-branches_merging.html)

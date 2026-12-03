@@ -9,3 +9,8 @@ untracked/
 output/
 *.html
 *_files/
+docs/
+
+**/*.quarto_ipynb
+/transfer-assignment.pdf
+resources/*/*.pdf

@@ -1,0 +1,5 @@
+## U1 Slides {.unnumbered}
+
+- 1.0 Intro [[slides]](slides/1.0-intro.html)
+- 1.1 What is git? [[slides]](slides/1.1-what_is_git.html)
+- 1.2 Tracking Changes [[slides]](slides/1.2-tracking_changes.html)

@@ -1,0 +1,5 @@
+## U2 Readings {.unnumbered}
+
+- [Git Scavenger Hunt](https://github.com/open-teaching/git-scavenger-hunt), the repository used in the course
+- [Learn Git Branching](https://learngitbranching.js.org/), an interactive way to practice branching and merging
+- If you have a problem: [ohshitgit.com](https://ohshitgit.com/) [(🇩🇪)](https://ohshitgit.com/de)

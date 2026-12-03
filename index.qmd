@@ -1,0 +1,9 @@
+With Jan Simson
+
+![](images/Logo_BERD_Academy.png)
+
+# Overview {.unnumbered}
+
+Have you ever lost hours of work by accidentally overwriting the wrong file? Or have you tried to regenerate a figure, only to realise that your code has changed considerably since? Or maybe you felt like you're drowning in different versions of the same file, as you're trying to make sense of `analysis.R`, `analysis_new.R`, `analysis_new_FINAL.R`, `analysis_new_FINALFINAL_UPDATED.R` ?!
+
+If any of these problems sound familiar — or you're just interested in learning git, then this is the course for you. We will learn how to put projects under version control with git, how to travel through time in a repository's history, debug code without worrying about losing it, collaborate with others via GitHub and more.
