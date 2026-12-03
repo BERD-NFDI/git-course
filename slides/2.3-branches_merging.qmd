@@ -3,7 +3,7 @@ title: "Intro to `git`"
 subtitle: "Block 2.3: Branches & Merging"
 ---
 
-# Alternate Realities: <br> `git branches` {background-color="black" background-opacity="0.7" background-image="images/backgrounds/suganth-V1YEEItoOTE-unsplash.jpg"}
+# Alternate Realities: <br> `git branches` {background-color="black" background-opacity="0.7" background-image="../images/backgrounds/suganth-V1YEEItoOTE-unsplash.jpg"}
 
 ::: attribution
 Background: https://unsplash.com/photos/V1YEEItoOTE
@@ -35,7 +35,7 @@ git config --global init.defaultbranch main
 
 ## What are git branches? 🌲 {background-color="#5cbcfc"}
 
-![Example of a repository history with branching](images/screenshots/learngitbranching/branched.png)
+![Example of a repository history with branching](../images/screenshots/learngitbranching/branched.png)
 
 ## Creating new branches
 
@@ -93,7 +93,7 @@ Only branches with a shared history can be merged, but this should (almost) alwa
 
 ## Visual Example of Merging {background-color="#5cbcfc"}
 
-![Example of a merged repository history](images/screenshots/learngitbranching/merged.png)
+![Example of a merged repository history](../images/screenshots/learngitbranching/merged.png)
 
 # Demo: [learngitbranching.js.org](https://learngitbranching.js.org/?NODEMO?) {background-color="#5cbcfc"}
 
@@ -107,7 +107,7 @@ Only branches with a shared history can be merged, but this should (almost) alwa
 6. Merge the `new-feature` branch into `main`
 7. Repeat all the above steps (with a different branch name & commit) using a GUI
 
-# The Ugly Side of `git`: Merge Conflicts {background-color="black" background-opacity="0.5" background-image="images/backgrounds/chris-sabor-qlaot0VrqTM-unsplash.jpg"}
+# The Ugly Side of `git`: Merge Conflicts {background-color="black" background-opacity="0.5" background-image="../images/backgrounds/chris-sabor-qlaot0VrqTM-unsplash.jpg"}
 
 ::: attribution
 Photo by [Chris Sabor](https://unsplash.com/@chrissabor?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/photos/two-crane-fighting-while-flying-qlaot0VrqTM?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
@@ -129,11 +129,11 @@ And how to avoid it.
 
 ## Merge Conflicts: Illustration (1)
 
-![The merge conflict arises because both branches change the same line](images/drawings/merge-conflict.png)
+![The merge conflict arises because both branches change the same line](../images/drawings/merge-conflict.png)
 
 ## Merge Conflicts: Illustration (2)
 
-![We could've avoided the merge conflict, by merging main into feature before doing the change on feature](images/drawings/merge-conflict-prevented.png)
+![We could've avoided the merge conflict, by merging main into feature before doing the change on feature](../images/drawings/merge-conflict-prevented.png)
 
 ## Resolving Merge Conflicts
 
@@ -229,7 +229,7 @@ More Info: <https://www.atlassian.com/git/tutorials/merging-vs-rebasing>
 
 Merging
 
-![](images/screenshots/learngitbranching/merged.png){width=65%}
+![](../images/screenshots/learngitbranching/merged.png){width=65%}
 
 :::
 
@@ -237,13 +237,13 @@ Merging
 
 Rebasing
 
-![](images/screenshots/learngitbranching/rebased.png){width=65%}
+![](../images/screenshots/learngitbranching/rebased.png){width=65%}
 
 :::
 
 ::::
 
-## *End of Block* 🎉 {background-color="black" background-opacity="0.4" background-image="images/backgrounds/dolomites.jpg"}
+## *End of Block* 🎉 {background-color="black" background-opacity="0.4" background-image="../images/backgrounds/dolomites.jpg"}
 
 :::{.r-fit-text}
 Any Questions?

@@ -30,9 +30,9 @@ subtitle: "Block 3.1: Going Online - Github"
 
 - We will use a great external guide to set up the authentication with GitHub
 - Please go to the [website](https://lmu-osc.github.io/Introduction-RStudio-Git-GitHub/SSH.html) and follow the steps to authenticate with GitHub
-- A PDF version of the guide can be found [here](./resources/ssh/how-to-setup-github-ssh.pdf)
+- A PDF version of the guide can be found [here](../resources/ssh/how-to-setup-github-ssh.pdf)
 
-![https://lmu-osc.github.io/Introduction-RStudio-Git-GitHub/SSH.html](images/qr_code-lmu-osc-ssh.svg)
+![https://lmu-osc.github.io/Introduction-RStudio-Git-GitHub/SSH.html](../images/qr_code-lmu-osc-ssh.svg)
 
 ::: attribution
 External Guide by Mike Croucher & Malika Ihle
@@ -46,7 +46,7 @@ External Guide by Mike Croucher & Malika Ihle
 
 ## Cloning a Repository
 
-![You can find the remote URL by going to a repository on GitHub and clicking the Code button](images/screenshots/github-get-remote-url.png)
+![You can find the remote URL by going to a repository on GitHub and clicking the Code button](../images/screenshots/github-get-remote-url.png)
 
 ```bash
 git clone git@github.com:jansim/intro-to-git.git
@@ -60,7 +60,7 @@ git clone git@github.com:jansim/intro-to-git.git
 4. Clone the repository to check whether you can authenticate with github
 5. Go back to the `git-exercise` folder (`cd git-exercise`)
 
-# Remotes {background-color="black" background-opacity="0.3" background-image="images/backgrounds/glenn-carstens-peters-EOQhsfFBhRk-unsplash.jpg"}
+# Remotes {background-color="black" background-opacity="0.3" background-image="../images/backgrounds/glenn-carstens-peters-EOQhsfFBhRk-unsplash.jpg"}
 
 ::: attribution
 Background: https://unsplash.com/photos/EOQhsfFBhRk

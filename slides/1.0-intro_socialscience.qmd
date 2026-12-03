@@ -75,7 +75,7 @@ The speed of the class is always a bit variable, so the number of covered topics
 
 ## Text Editor: Visual Studio Code
 
-![Screenshot of VS Code](images/screenshots/vscode.png)
+![Screenshot of VS Code](../images/screenshots/vscode.png)
 
 ## Text Editor: Visual Studio Code
 
@@ -87,7 +87,7 @@ The speed of the class is always a bit variable, so the number of covered topics
 
 ## Practical: Folder Structure {background-color="black"}
 
-![Screenshot of the folder structure we'll use](images/screenshots/folder-structure.png)
+![Screenshot of the folder structure we'll use](../images/screenshots/folder-structure.png)
 
 ## Practical: Text Editing {background-color="black"}
 

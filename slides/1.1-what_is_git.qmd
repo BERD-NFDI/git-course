@@ -16,7 +16,7 @@ Background: https://unsplash.com/photos/842ofHC6MaI
 
 ::: {.fragment}
 
-![Git only looks at and tracks the *changes* in a file](images/drawings/tracking-changes.png)
+![Git only looks at and tracks the *changes* in a file](../images/drawings/tracking-changes.png)
 
 :::
 
@@ -70,11 +70,11 @@ Git can be used via both a CLI and GUI.
 :::: {.columns}
 
 ::: {.column width="50%"}
-![An example of using git in a command line interface (CLI)](images/screenshots/terminal-empty.png)
+![An example of using git in a command line interface (CLI)](../images/screenshots/terminal-empty.png)
 :::
 
 ::: {.column width="50%"}
-![An example of using git in SourceTree, a graphical user interface (GUI)](images/screenshots/sourcetree-test.png)
+![An example of using git in SourceTree, a graphical user interface (GUI)](../images/screenshots/sourcetree-test.png)
 :::
 
 ::::
@@ -103,7 +103,7 @@ Git can be used via both a CLI and GUI.
   - On Windows, select "Git Bash" in little dropdown
 - Let's do this together now!
 
-# Getting started with git (for real) {background-color="black" background-opacity="0.7" background-image="images/backgrounds/braden-collum-9HI8UJMSdZA-unsplash.jpg"}
+# Getting started with git (for real) {background-color="black" background-opacity="0.7" background-image="../images/backgrounds/braden-collum-9HI8UJMSdZA-unsplash.jpg"}
 
 ::: attribution
 Photo by [Braden Collum](https://unsplash.com/@bradencollum?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/photos/man-on-running-field-9HI8UJMSdZA?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)

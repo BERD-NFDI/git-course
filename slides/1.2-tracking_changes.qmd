@@ -5,7 +5,7 @@ subtitle: "Block 1.2: Tracking Changes in git"
 
 ## The 3 Levels of Changes in git
 
-![Changes can be either unstaged, staged or commited.](images/drawings/git-areas.png)
+![Changes can be either unstaged, staged or commited.](../images/drawings/git-areas.png)
 
 - When we first make a change it is *unstaged*
 - Once we `add` the change to the staging area it is *staged*
@@ -13,7 +13,7 @@ subtitle: "Block 1.2: Tracking Changes in git"
 
 ## Tracking Changes: `git add` and `git commit`
 
-![](images/drawings/git-areas.png)
+![](../images/drawings/git-areas.png)
 
 Files are added to the staging area with <br> `git add <path to file or directory>`
 
@@ -255,7 +255,7 @@ I'm aware this was a lot to take in.
 
 ## Let's get Graphical: Tracking Changes in SourceTree
 
-![The labels in Sourcetree mirror the names within the git CLI](images/screenshots/sourcetree-test.png)
+![The labels in Sourcetree mirror the names within the git CLI](../images/screenshots/sourcetree-test.png)
 
 - Demo!
 
@@ -269,7 +269,7 @@ I'm aware this was a lot to take in.
 
 ## Demo: Tracking Changes in VSCode
 
-![Since VSCode is primarily a text editor, git functionality is hidden in the sidebar](images/screenshots/vscode-git.png)
+![Since VSCode is primarily a text editor, git functionality is hidden in the sidebar](../images/screenshots/vscode-git.png)
 
 - Demo!
 
@@ -294,7 +294,7 @@ I'm aware this was a lot to take in.
 2. Run `git stash -h` and copy the output into both `library.docx` and `library.txt`
 3. Use `git diff` to compare how the same change is recognized by git in the two documents
 
-## *End of Block* 🎉 {background-color="black" background-opacity="0.4" background-image="images/backgrounds/dolomites.jpg"}
+## *End of Block* 🎉 {background-color="black" background-opacity="0.4" background-image="../images/backgrounds/dolomites.jpg"}
 
 :::{.r-fit-text}
 Any Questions?

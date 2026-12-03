@@ -64,7 +64,7 @@ The open journals (JOSS, JOSE) use this system to handle the full peer review pr
 
 If there's anything here that stood out to you as particularly interesting, we can zoom in on it and make sure to cover it / dive a bit deeper.
 
-## *End of Block* 🎉 {background-color="black" background-opacity="0.4" background-image="images/backgrounds/dolomites.jpg"}
+## *End of Block* 🎉 {background-color="black" background-opacity="0.4" background-image="../images/backgrounds/dolomites.jpg"}
 
 :::{.r-fit-text}
 Any Questions?
