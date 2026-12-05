@@ -51,7 +51,7 @@ External Guide by Mike Croucher & Malika Ihle
 git clone git@github.com:jansim/intro-to-git.git
 ```
 
-## Practical: Cloning a private repository {background-color="black"}
+## Practical: Cloning a private repository {.nonincremental background-color="black"}
 
 1. Go to the website of the repository I added you all to: `https://github.com/open-teaching/git-course-summary-<current-term>`
 2. Copy the SSH clone URL from the repositories website

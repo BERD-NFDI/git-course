@@ -35,7 +35,7 @@ Normal text
 
 ![Example of the markdown code from before, but now rendered](../images/screenshots/markdown.png)
 
-## Practical: README 📚️ {background-color="black"}
+## Practical: README 📚️ {.nonincremental background-color="black"}
 
 1. Add a `README` to your `git-example` repository
 

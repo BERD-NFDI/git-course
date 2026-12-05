@@ -53,7 +53,7 @@ Once a file is tracked by `git`, adding it to the `.gitignore` will not do anyth
   - `git rm --cached <file>`
   - ⚠️ Warning: This will delete the file for anyone else working with the repository!
 
-## Practical: Ignoring Files {background-color="black"}
+## Practical: Ignoring Files {.nonincremental background-color="black"}
 
 1. Go back to your VSCode Terminal in `git-exercise`
 2. Google for a git cheatsheet (it should be a PDF file)

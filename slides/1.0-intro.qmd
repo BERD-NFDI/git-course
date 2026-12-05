@@ -59,11 +59,11 @@ subtitle: "Course Introduction"
 - Text Editor: A program to write text
   - Only text i.e. no layouting / formatting (unlike Microsoft Word)
 
-## Practical: Folder Structure {background-color="black"}
+## Practical: Folder Structure {.nonincremental background-color="black"}
 
 ![Screenshot of the folder structure we'll use](../images/screenshots/folder-structure.png)
 
-## Practical: Text Editing {background-color="black"}
+## Practical: Text Editing {.nonincremental background-color="black"}
 
 1. Open Visual Studio Code on your computer
     - Explore the UI

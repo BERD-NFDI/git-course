@@ -65,7 +65,7 @@ git push -u <remote> <branch>
 
 # Demo: Creating a new repository, pulling, pushing  {data-visibility="hidden"}
 
-## Practical: Adding your own repository to Github {background-color="black"}
+## Practical: Adding your own repository to Github {.nonincremental background-color="black"}
 
 1. Create a new repository on GitHub with the name `git-intro-example`
     - Make sure NOT to add a README or any other file when creating it
@@ -74,7 +74,7 @@ git push -u <remote> <branch>
 3. Push you changes so far to GitHub
    - `git push -u origin main`
 
-## Optional Practical: Collaboration {background-color="black"}
+## Optional Practical: Collaboration {.nonincremental background-color="black"}
 
 1. Form pairs
 2. One person adds the other to their `git-intro-example` repository
