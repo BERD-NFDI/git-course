@@ -102,12 +102,4 @@ git remote -h
 ```
 :::
 
-## *End of Section* 🎉 {background-color="black"}
-
-:::{.r-fit-text}
-Any Questions?
-:::
-
-[[🏡 Back to Overview]](./index.html)
-
-[[⏩️ Next Section]](./3.2-synching_changes.html) 
+{{< include _funding.qmd >}}

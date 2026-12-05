@@ -243,12 +243,4 @@ Rebasing
 
 ::::
 
-## *End of Block* 🎉 {background-color="black" background-opacity="0.4" background-image="../images/backgrounds/dolomites.jpg"}
-
-:::{.r-fit-text}
-Any Questions?
-:::
-
-[[🏡 Back to Overview]](./index.html)
-
-[[⏩️ Next Block]](./3.1-what_is_github.html) 
+{{< include _funding.qmd >}}

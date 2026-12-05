@@ -85,12 +85,4 @@ git push -u <remote> <branch>
 3. Each, add a new entry to the `library.txt`
 4. Try to provoke a merge conflict
 
-## *End of Section* 🎉 {background-color="black"}
-
-:::{.r-fit-text}
-Any Questions?
-:::
-
-[[🏡 Back to Overview]](./index.html)
-
-[[⏩️ Next Section]](./3.3-markdown.html) 
+{{< include _funding.qmd >}}

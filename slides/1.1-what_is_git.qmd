@@ -163,12 +163,4 @@ git config --global user.name "Your Name"
 git config --global user.email "your.email@yourmail.edu"
 ```
 
-## *End of Section* 🎉 {background-color="black"}
-
-:::{.r-fit-text}
-Any Questions?
-:::
-
-[[🏡 Back to Overview]](./index.html)
-
-[[⏩️ Next Section]](./1.2-tracking_changes.html) 
+{{< include _funding.qmd >}}

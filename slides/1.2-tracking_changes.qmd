@@ -294,12 +294,4 @@ I'm aware this was a lot to take in.
 2. Run `git stash -h` and copy the output into both `library.docx` and `library.txt`
 3. Use `git diff` to compare how the same change is recognized by git in the two documents
 
-## *End of Block* 🎉 {background-color="black" background-opacity="0.4" background-image="../images/backgrounds/dolomites.jpg"}
-
-:::{.r-fit-text}
-Any Questions?
-:::
-
-[[🏡 Back to Overview]](./index.html)
-
-[[⏩️ Next Block]](./2.1-gitignore.html) 
+{{< include _funding.qmd >}}

@@ -79,12 +79,4 @@ Most of the information in these guides, we already covered, but they can be gre
   - [ohshitgit.com](https://ohshitgit.com/) [(🇩🇪)](https://ohshitgit.com/de)
   - Google
 
-## *End of Block* 🎉 {background-color="black" background-opacity="0.4" background-image="../images/backgrounds/dolomites.jpg"}
-
-:::{.r-fit-text}
-Any Questions?
-:::
-
-[[🏡 Back to Overview]](./index.html)
-
-[[⏩️ Next Block]](./5.0-outro.html) 
+{{< include _funding.qmd >}}

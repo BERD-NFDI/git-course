@@ -50,12 +50,4 @@ Normal text
 1. Go to https://learngitbranching.js.org/
 2. Finish Lessons 1 - 6 in the **remote** section on the website
 
-## *End of Block* 🎉 {background-color="black" background-opacity="0.4" background-image="../images/backgrounds/dolomites.jpg"}
-
-:::{.r-fit-text}
-Any Questions?
-:::
-
-[[🏡 Back to Overview]](./index.html)
-
-[[⏩️ Next Block]](./4.1-advanced_github.html) 
+{{< include _funding.qmd >}}

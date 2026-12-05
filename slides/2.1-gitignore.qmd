@@ -62,12 +62,4 @@ Once a file is tracked by `git`, adding it to the `.gitignore` will not do anyth
 4. Create a new .gitignore file to ignore only this cheatsheet
 5. Commit the .gitignore file
 
-## *End of Section* 🎉 {background-color="black"}
-
-:::{.r-fit-text}
-Any Questions?
-:::
-
-[[🏡 Back to Overview]](./index.html)
-
-[[⏩️ Next Section]](./2.2-history.html) 
+{{< include _funding.qmd >}}

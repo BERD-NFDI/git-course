@@ -99,14 +99,4 @@ The speed of the class is always a bit variable, so the number of covered topics
 4. Open `git-exercise` in Visual Studio Code
     - Create a new file `test.txt` and write in it <br> `Hello World!`
 
-## *End of Section* 🎉 {background-color="black"}
-
-:::{.r-fit-text}
-Any Questions?
-:::
-
-[[🏡 Back to Overview]](./index.html)
-
-[[⏩️ Next Section]](./1.1-what_is_git.html) 
-
-[[✨ Git for Social Science]](./1.3-social_science.html) 
+{{< include _funding.qmd >}}

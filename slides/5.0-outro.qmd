@@ -21,3 +21,5 @@ This course uses materials from, builds upon and is inspired by the following am
 - https://gitimmersion.com
 
 # The End, Thank You! ❤️
+
+{{< include _funding.qmd >}}

@@ -116,12 +116,4 @@ When collaborating, it can often be the case that you want to checkout a branch 
 2. Approve the pull request when you're done and all changes are implemented.
 3. Merge your edits into the repository.
 
-## *End of Section* 🎉 {background-color="black"}
-
-:::{.r-fit-text}
-Any Questions?
-:::
-
-[[🏡 Back to Overview]](./index.html)
-
-[[⏩️ Next Section]](./4.2-final_notes.html) 
+{{< include _funding.qmd >}}

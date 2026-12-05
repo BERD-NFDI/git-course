@@ -144,12 +144,4 @@ git checkout 795780d
 4. Go back to your `main` branch
 5. Checkout your very first commit through its hash
 
-## *End of Section* 🎉 {background-color="black"}
-
-:::{.r-fit-text}
-Any Questions?
-:::
-
-[[🏡 Back to Overview]](./index.html)
-
-[[⏩️ Next Section]](./2.3-branches_merging.html) 
+{{< include _funding.qmd >}}
