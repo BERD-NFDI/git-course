@@ -44,7 +44,6 @@ collaborate with others via GitHub.
     [\[slides\]](https://simson.io/intro-to-git/slides/4.1-advanced_github.html)
   - 4.2 Final Notes
     [\[slides\]](https://simson.io/intro-to-git/slides/4.2-final_notes.html)
-  - *Outro*
 - Bonus Practical
   [\[slides\]](https://simson.io/intro-to-git/slides/6.0-bonus-practical.html)
 
