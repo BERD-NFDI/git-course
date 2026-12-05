@@ -1,5 +1,5 @@
 ---
-subtitle: "Unit 4.2: Final Bits"
+title: "Unit 4.2: Final Bits"
 ---
 
 ## Contributing to Open-Source

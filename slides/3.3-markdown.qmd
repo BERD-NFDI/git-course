@@ -1,5 +1,5 @@
 ---
-subtitle: "Unit 3.3: Let's Get Writing"
+title: "Unit 3.3: Let's Get Writing"
 ---
 
 ## Markdown

@@ -1,5 +1,5 @@
 ---
-subtitle: "Unit 2.3: Branches & Merging"
+title: "Unit 2.3: Branches & Merging"
 ---
 
 # Alternate Realities: <br> `git branches` {background-color="black" background-opacity="0.7" background-image="../images/backgrounds/suganth-V1YEEItoOTE-unsplash.jpg"}

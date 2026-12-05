@@ -1,5 +1,5 @@
 ---
-subtitle: "Unit 2.2: History"
+title: "Unit 2.2: History"
 ---
 
 # Traveling Through Time: `git log` {background-color="black" background-opacity="0.5" background-image="../images/backgrounds/shelby-bauman-WDJvg5NsdFU-unsplash-1214x914.jpg"}

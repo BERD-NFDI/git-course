@@ -1,5 +1,5 @@
 ---
-subtitle: "Unit 2.1: Ignoring things: `.gitignore`"
+title: "Unit 2.1: Ignoring things: `.gitignore`"
 ---
 
 ## Ignoring files via `.gitignore` 🙈

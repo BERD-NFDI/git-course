@@ -1,5 +1,5 @@
 ---
-subtitle: "Course Introduction"
+title: "Course Introduction"
 ---
 
 ## What is the course about?

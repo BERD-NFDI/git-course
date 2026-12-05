@@ -1,5 +1,5 @@
 ---
-subtitle: "Unit 1.1: What is git?"
+title: "Unit 1.1: What is git?"
 ---
 
 ## What is git?

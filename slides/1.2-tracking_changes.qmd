@@ -1,5 +1,5 @@
 ---
-subtitle: "Unit 1.2: Tracking Changes in git"
+title: "Unit 1.2: Tracking Changes in git"
 ---
 
 ## The 3 Levels of Changes in git

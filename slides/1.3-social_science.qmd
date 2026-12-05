@@ -1,5 +1,5 @@
 ---
-subtitle: "Unit 1.3: git for *social science*"
+title: "Unit 1.3: git for *social science*"
 ---
 
 ## Git for Social Science ✨

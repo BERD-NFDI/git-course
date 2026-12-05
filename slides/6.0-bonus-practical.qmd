@@ -1,5 +1,5 @@
 ---
-subtitle: "Bonus Unit: Deploying a Website"
+title: "Bonus Unit: Deploying a Website"
 ---
 
 ## Deploying Your Own Website

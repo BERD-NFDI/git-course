@@ -1,5 +1,5 @@
 ---
-subtitle: "Unit 4.1: Using GitHub to its Full Potential"
+title: "Unit 4.1: Using GitHub to its Full Potential"
 ---
 
 ## Issues
