@@ -8,7 +8,8 @@ subtitle: "Course Introduction"
   - use `git` to track your own work
   - use `git` to collaborate with others
 - **Format**: Mix of theory & practicals
-  - Feel free to always ask questions any time!
+  - Weekly tasks + 2 assignments
+  - Weekly meetings to discuss questions
 
 ## Agenda & Timeline
 
