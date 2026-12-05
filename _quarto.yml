@@ -52,8 +52,4 @@ number-depth: 2
 
 highlight-style: breeze
 
-# used by the revealjs slides (see slides/_metadata.yml)
-revealjs-plugins:
-  - attribution
-
 license: CC BY 4.0
