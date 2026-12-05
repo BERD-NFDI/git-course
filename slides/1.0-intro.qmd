@@ -3,16 +3,6 @@ title: "Intro to `git`"
 subtitle: "Course Introduction"
 ---
 
-## First things first: Language 🇬🇧/🇩🇪
-
-::: {.nonincremental}
-
-- Slides are in English
-- Spoken: German or English?
-  - Do you have a preference / does anyone not speak German?
-
-:::
-
 ## What is the course about?
 
 - **Goal**: Learn everything that is necessary to effectively...
@@ -25,13 +15,13 @@ subtitle: "Course Introduction"
 
 ::: {.nonincremental}
 
-- 10:00 - 11:30 **Block 1:** Introduction & Basics (1:30)
-- 11:30 - 11:45 *Pause* ☕️
-- 11:45 - 13:00 **Block 2:** Branches & More (1:15)
-- 13:00 - 14:00 *Lunchbreak* 🍲
-- 14:00 - 15:15 **Block 3:** Collaboration via Github (1:15)
-- 15:15 - 15:30 *Pause* ☕️
-- 15:30 - 16:45 **Block 4:** Advanced Github & Beyond (1:15)
+- **Unit 1:** Introduction & Basics
+- **Unit 2:** Branches & More
+  - Mid-Point Assignment
+- *Break 🏝️*
+- **Unit 3:** Collaboration via Github
+- **Unit 4:** Advanced Github & Beyond
+  - Final Assignment
 
 :::
 
@@ -52,30 +42,7 @@ The speed of the class is always a bit variable, so the number of covered topics
 
 :::
 
-## Introductions: Who are you? 🙋🏻‍♀️🙋🏽‍♂️🙋
-
-::: {.nonincremental}
-
-- What do you wish to learn from this course?
-- Do you have any experience with git already?
-- What's your GitHub username?
-
-:::
-
-![](../images/qr_code-quiz.svg)
-
-<https://pingo.scc.kit.edu/>
-
-## Introductions: Administration 📜
-
-::: {.nonincremental}
-
-- I will go over the list of registered students
-- Is everyone registered for the course?
-
-:::
-
-## Prerequisites (Any Problems?)
+## Prerequisites
 
 - Software
   - *git*: The tool itself
@@ -83,6 +50,7 @@ The speed of the class is always a bit variable, so the number of covered topics
   - *Visual Studio Code*: A text editor, which also allows using git via its GUI
 
 - *GitHub*: Website to collaborate via git
+  - Creating an account
 
 ## Text Editor: Visual Studio Code
 
@@ -92,9 +60,6 @@ The speed of the class is always a bit variable, so the number of covered topics
 
 - Text Editor: A program to write text
   - Only text i.e. no layouting / formatting (unlike Microsoft Word)
-
-- Quick Demonstration
-  - Opening workbench in a folder
 
 ## Practical: Folder Structure {background-color="black"}
 
