@@ -45,9 +45,4 @@ Normal text
   - <https://github.com/microsoft/vscode>
   - <https://github.com/iterative/dvc>
 
-## 🎉 Bonus Practical: *learngitbranching* #2 {background-color="black"}
-
-1. Go to https://learngitbranching.js.org/
-2. Finish Lessons 1 - 6 in the **remote** section on the website
-
 {{< include _funding.qmd >}}

@@ -95,7 +95,9 @@ Only branches with a shared history can be merged, but this should (almost) alwa
 
 ![Example of a merged repository history](../images/screenshots/learngitbranching/merged.png)
 
-# Demo: [learngitbranching.js.org](https://learngitbranching.js.org/?NODEMO?) {background-color="#5cbcfc"}
+## Demo: [learngitbranching.js.org](https://learngitbranching.js.org/?NODEMO?) {background-color="#5cbcfc"}
+
+<iframe src="https://learngitbranching.js.org/?NODEMO?" width="100%" height="560" style="border: none;"></iframe>
 
 ## Practical: Branches and merging {background-color="black"}
 
@@ -198,11 +200,6 @@ Question C 🍻 Liters of beer [^3]
 7. Use `git merge` to merge the `guesses` branch into your `main` branch
 8. Explore the files in the resulting merge conflict
 9. Resolve the merge conflict
-
-## 🎉 Bonus Practical: *learngitbranching* {background-color="black"}
-
-1. Go to https://learngitbranching.js.org/
-2. Finish Lessons 1, 2 and 3 on the website
 
 ## 🎉 Bonus: Rebasing - The Alternative to Merging
 

@@ -104,8 +104,6 @@ The default editor in git is (usually) `vim`
 
 # Questions?
 
-# Demo: <br> Using git via the CLI
-
 ## Tracking changes: Practical (1/2) {background-color="black"}
 
 1. Open VS Code in the directory `git-exercise` you created earlier
@@ -257,8 +255,6 @@ I'm aware this was a lot to take in.
 
 ![The labels in Sourcetree mirror the names within the git CLI](../images/screenshots/sourcetree-test.png)
 
-- Demo!
-
 ## Practical: git Command Library (2){background-color="black"}
 
 1. Run `git <command> -h` and copy the output into your `library.txt`
@@ -267,11 +263,10 @@ I'm aware this was a lot to take in.
 4. Repeat steps 2. - 4. for **another command** we learned so far, using a separate commit
 5. Delete the `library.txt` and restore it
 
-## Demo: Tracking Changes in VSCode
+## Tracking Changes in VSCode
 
 ![Since VSCode is primarily a text editor, git functionality is hidden in the sidebar](../images/screenshots/vscode-git.png)
 
-- Demo!
 
 ## Practical: git Command Library (3){background-color="black"}
 
