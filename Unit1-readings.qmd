@@ -1,9 +1,0 @@
-## U1 Readings {.unnumbered}
-
-- Supplementary [student information sheet](resources/student-info/student-info.pdf) with the links and commands used in the course
-- [Git Cheatsheet](resources/git-cheat-sheet-education.pdf) by [GitHub Education](https://education.github.com/)
-- Guides to review & refresh your knowledge
-  - <https://gitimmersion.com>
-  - <https://github.com/git-guides>
-  - [Introduction to RStudio Git & GitHub](https://lmu-osc.github.io/Introduction-RStudio-Git-GitHub/)
-  - [The Carpentries: Version Control with Git](https://swcarpentry.github.io/git-novice/)

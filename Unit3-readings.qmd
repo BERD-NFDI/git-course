@@ -1,6 +1,0 @@
-## U3 Readings {.unnumbered}
-
-- How to Setup SSH authentication for GitHub [[PDF]](resources/ssh/how-to-setup-github-ssh.pdf) [[HTML]](resources/ssh/index.html), by [Mike Croucher & Malika Ihle](https://github.com/lmu-osc/Introduction-RStudio-Git-GitHub)
-- Repositories used in the course
-  - [GitHub Pages Template](https://github.com/open-teaching/gh-pages-template)
-  - [Collaborative Course Summary](https://github.com/open-teaching/git-course-summary-ws22) (may be turned private in the future)

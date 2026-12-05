@@ -1,5 +1,19 @@
-## U3 Slides {.unnumbered}
+## Slides {.unnumbered}
 
-- 3.1 What is GitHub? [[slides]](slides/3.1-what_is_github.html)
-- 3.2 Synching Changes [[slides]](slides/3.2-synching_changes.html)
-- 3.3 Markdown [[slides]](slides/3.3-markdown.html)
+### 3.1 What is GitHub? {.unnumbered}
+
+<iframe src="slides/3.1-what_is_github.html" width="100%" height="450" style="border: 1px solid #ccc;" title="3.1 What is GitHub? slides"></iframe>
+
+[Open slides in a new tab](slides/3.1-what_is_github.html){target="_blank"}
+
+### 3.2 Synching Changes {.unnumbered}
+
+<iframe src="slides/3.2-synching_changes.html" width="100%" height="450" style="border: 1px solid #ccc;" title="3.2 Synching Changes slides"></iframe>
+
+[Open slides in a new tab](slides/3.2-synching_changes.html){target="_blank"}
+
+### 3.3 Markdown {.unnumbered}
+
+<iframe src="slides/3.3-markdown.html" width="100%" height="450" style="border: 1px solid #ccc;" title="3.3 Markdown slides"></iframe>
+
+[Open slides in a new tab](slides/3.3-markdown.html){target="_blank"}

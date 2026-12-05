@@ -9,28 +9,29 @@ project:
 
 book:
   title: "Never Lose Your Work (Again): An Introduction to Git for Beginners"
-  author: "Jan Simson"
+  author:
+    - name: Jan Simson
+      orcid: 0000-0002-9406-7761
   repo-url: https://github.com/jansim/intro-to-git
   chapters:
-  - part: index.qmd
-    chapters:
-    - intro.qmd
+  - index.qmd
   - part: Unit1.qmd
     chapters:
+    - Unit1-videos.qmd
     - Unit1-slides.qmd
-    - Unit1-readings.qmd
   - part: Unit2.qmd
     chapters:
+    - Unit2-videos.qmd
     - Unit2-slides.qmd
-    - Unit2-readings.qmd
+    - Unit2-assignment.qmd
   - part: Unit3.qmd
     chapters:
+    - Unit3-videos.qmd
     - Unit3-slides.qmd
-    - Unit3-readings.qmd
   - part: Unit4.qmd
     chapters:
+    - Unit4-videos.qmd
     - Unit4-slides.qmd
-    - Unit4-readings.qmd
     - Unit4-assignment.qmd
 
   navbar:
@@ -53,3 +54,5 @@ highlight-style: breeze
 # used by the revealjs slides (see slides/_metadata.yml)
 revealjs-plugins:
   - attribution
+
+license: CC BY 4.0

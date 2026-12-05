@@ -1,0 +1,13 @@
+## Videos {.unnumbered}
+
+### 2.1 .gitignore {.unnumbered}
+
+*Video coming soon.*
+
+### 2.2 History {.unnumbered}
+
+*Video coming soon.*
+
+### 2.3 Branches & Merging {.unnumbered}
+
+*Video coming soon.*

@@ -1,0 +1,13 @@
+## Videos {.unnumbered}
+
+### 1.0 Intro {.unnumbered}
+
+*Video coming soon.*
+
+### 1.1 What is git? {.unnumbered}
+
+*Video coming soon.*
+
+### 1.2 Tracking Changes {.unnumbered}
+
+*Video coming soon.*

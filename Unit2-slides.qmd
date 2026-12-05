@@ -1,5 +1,19 @@
-## U2 Slides {.unnumbered}
+## Slides {.unnumbered}
 
-- 2.1 .gitignore [[slides]](slides/2.1-gitignore.html)
-- 2.2 History [[slides]](slides/2.2-history.html)
-- 2.3 Branches & Merging [[slides]](slides/2.3-branches_merging.html)
+### 2.1 .gitignore {.unnumbered}
+
+<iframe src="slides/2.1-gitignore.html" width="100%" height="450" style="border: 1px solid #ccc;" title="2.1 .gitignore slides"></iframe>
+
+[Open slides in a new tab](slides/2.1-gitignore.html){target="_blank"}
+
+### 2.2 History {.unnumbered}
+
+<iframe src="slides/2.2-history.html" width="100%" height="450" style="border: 1px solid #ccc;" title="2.2 History slides"></iframe>
+
+[Open slides in a new tab](slides/2.2-history.html){target="_blank"}
+
+### 2.3 Branches & Merging {.unnumbered}
+
+<iframe src="slides/2.3-branches_merging.html" width="100%" height="450" style="border: 1px solid #ccc;" title="2.3 Branches & Merging slides"></iframe>
+
+[Open slides in a new tab](slides/2.3-branches_merging.html){target="_blank"}

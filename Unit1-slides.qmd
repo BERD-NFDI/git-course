@@ -1,5 +1,19 @@
-## U1 Slides {.unnumbered}
+## Slides {.unnumbered}
 
-- 1.0 Intro [[slides]](slides/1.0-intro.html)
-- 1.1 What is git? [[slides]](slides/1.1-what_is_git.html)
-- 1.2 Tracking Changes [[slides]](slides/1.2-tracking_changes.html)
+### 1.0 Intro {.unnumbered}
+
+<iframe src="slides/1.0-intro.html" width="100%" height="450" style="border: 1px solid #ccc;" title="1.0 Intro slides"></iframe>
+
+[Open slides in a new tab](slides/1.0-intro.html){target="_blank"}
+
+### 1.1 What is git? {.unnumbered}
+
+<iframe src="slides/1.1-what_is_git.html" width="100%" height="450" style="border: 1px solid #ccc;" title="1.1 What is git? slides"></iframe>
+
+[Open slides in a new tab](slides/1.1-what_is_git.html){target="_blank"}
+
+### 1.2 Tracking Changes {.unnumbered}
+
+<iframe src="slides/1.2-tracking_changes.html" width="100%" height="450" style="border: 1px solid #ccc;" title="1.2 Tracking Changes slides"></iframe>
+
+[Open slides in a new tab](slides/1.2-tracking_changes.html){target="_blank"}

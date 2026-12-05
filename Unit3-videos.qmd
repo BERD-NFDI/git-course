@@ -1,0 +1,13 @@
+## Videos {.unnumbered}
+
+### 3.1 What is GitHub? {.unnumbered}
+
+*Video coming soon.*
+
+### 3.2 Synching Changes {.unnumbered}
+
+*Video coming soon.*
+
+### 3.3 Markdown {.unnumbered}
+
+*Video coming soon.*

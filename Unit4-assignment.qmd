@@ -1,3 +1,1 @@
-## Transfer Assignment {.unnumbered}
-
-Please find the transfer assignment [here](transfer-assignment.pdf).
+# Final Assignment {.unnumbered}

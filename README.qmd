@@ -1,5 +1,5 @@
 ---
-title: "Introduction to `git`"
+title: "Never Lose Your Work (Again): An Introduction to Git for Beginners"
 author: "Jan Simson"
 format:
   gfm:
@@ -8,7 +8,7 @@ format:
 format-links: false
 ---
 
-This repository contains the course materials for a one-day workshop titled "Data Literacy: Introduction to `git`" which I gave at the Karlsruhe Institute for Technology (KIT).
+This repository contains the materials for "Never Lose Your Work (Again): An Introduction to Git for Beginners", a 4-5 week online course offered via the [BERD Academy](https://www.berd-nfdi.de/berd-academy/). The course is split into four units, each with video lectures, slides and further resources. It teaches how to put projects under version control with `git`, travel through a repository's history and collaborate with others via GitHub.
 
 <!--
   To update the README, render this file directly via
@@ -19,22 +19,22 @@ This repository contains the course materials for a one-day workshop titled "Dat
 
 ### Slides
 
-- Block 1: Introduction & Basics
+- Unit 1: Introduction & Basics
   - 1.0 Intro [[slides]](https://simson.io/intro-to-git/slides/1.0-intro.html)
   - 1.1 What is git? [[slides]](https://simson.io/intro-to-git/slides/1.1-what_is_git.html)
   - 1.2 Tracking Changes [[slides]](https://simson.io/intro-to-git/slides/1.2-tracking_changes.html)
 
-- Block 2: Branches & More
+- Unit 2: Branches & More
   - 2.1 .gitignore [[slides]](https://simson.io/intro-to-git/slides/2.1-gitignore.html)
   - 2.2 History [[slides]](https://simson.io/intro-to-git/slides/2.2-history.html)
   - 2.3 Branches & Merging [[slides]](https://simson.io/intro-to-git/slides/2.3-branches_merging.html)
 
-- Block 3: Collaboration via Github
+- Unit 3: Collaboration via Github
   - 3.1 What is GitHub? [[slides]](https://simson.io/intro-to-git/slides/3.1-what_is_github.html)
   - 3.2 Synching Changes [[slides]](https://simson.io/intro-to-git/slides/3.2-synching_changes.html)
   - 3.3 Markdown [[slides]](https://simson.io/intro-to-git/slides/3.3-markdown.html)
 
-- Block 4: Advanced Github & Beyond
+- Unit 4: Advanced Github & Beyond
   - 4.1 Advanced GitHub [[slides]](https://simson.io/intro-to-git/slides/4.1-advanced_github.html)
   - 4.2 Final Notes [[slides]](https://simson.io/intro-to-git/slides/4.2-final_notes.html)
   - *Outro*
@@ -76,4 +76,6 @@ This repository contains the course materials for a one-day workshop titled "Dat
 
 ## License
 
-The contents of this course which were created by me are available under [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/). For resources where I do not own the copyright, other licenses may apply.
+© Jan Simson, *Never Lose Your Work (Again): An Introduction to Git for Beginners*, 2026. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+This material was prepared within the BERD@NFDI consortium in the context of the work of the National Research Data Infrastructure (NFDI) Association. NFDI is funded by the Federal Republic of Germany and the 16 federal states. The BERD@NFDI consortium is supported within NFDI by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) - NFDI 27/1-2026, project number 460037581.

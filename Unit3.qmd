@@ -1,3 +1,59 @@
-## Unit 3 {.unnumbered}
+## Unit 3: GitHub {.unnumbered}
 
-### Collaboration via GitHub
+## Required Setup
+
+If you haven't done so already, please follow the instructions in the following guide to set up your GitHub account and SSH authentication: [How to Setup SSH authentication for GitHub](resources/ssh/index.html) [[PDF]](resources/ssh/how-to-setup-github-ssh.pdf), by [Mike Croucher & Malika Ihle](https://github.com/lmu-osc/Introduction-RStudio-Git-GitHub)
+
+## Practical Exercises
+
+Continue working in the `git-exercise` repository from the previous units.
+
+### 1. Cloning a Repository
+
+This exercise checks whether your SSH authentication with GitHub works (see Required Setup above).
+
+1. Go to the website of the course repository: <https://github.com/jansim/intro-to-git>
+2. Copy the **SSH** clone URL from the repository's website (Code button)
+3. In the terminal, navigate up one folder (`cd ..`) so you are in your `repositories` folder
+4. Clone the repository with `git clone <URL>` to check whether you can authenticate with GitHub
+5. Go back to the `git-exercise` folder (`cd git-exercise`)
+
+### 2. Adding your own Repository to GitHub
+
+1. Create a new repository on GitHub with the name `git-intro-example`
+    - Make sure NOT to add a README or any other file when creating it
+2. In your `git-exercise` repository, add the just created GitHub repo as a remote
+    - `git remote add origin <URL>`
+3. Push your changes so far to GitHub
+    - `git push -u origin main`
+4. Check out your repository on GitHub and explore its files and history
+
+### 3. README 📚️
+
+1. Add a `README.md` to your `git-intro-example` repository, describing what the repository is about
+2. Commit it and push it to GitHub
+3. Look at how your README is displayed on GitHub
+
+Examples of READMEs for inspiration:
+
+- <https://github.com/pcottle/learnGitBranching>
+- <https://github.com/microsoft/vscode>
+- <https://github.com/iterative/dvc>
+
+### 4. Collaboration (with your Accountability Buddy)
+
+1. One of you adds the other to their `git-intro-example` repository
+    - Via the GitHub UI (Settings → Collaborators, with write privileges)
+2. The other person clones the repository
+3. Each of you adds a new entry to the `library.txt`, commits and pushes it
+4. Try to provoke a merge conflict (hint: both edit the same line before pulling) and resolve it
+
+### 🎉 Bonus: *learngitbranching* #2
+
+1. Go to <https://learngitbranching.js.org/>
+2. Finish Lessons 1 - 6 in the **remote** section on the website
+
+## Resources
+
+TODO
+

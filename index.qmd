@@ -1,9 +1,38 @@
-With Jan Simson
-
 ![](images/Logo_BERD_Academy.png)
 
-# Overview {.unnumbered}
+# Welcome {.unnumbered}
+
+Welcome to the course "Never Lose Your Work (Again): An Introduction to Git for Beginners".
 
 Have you ever lost hours of work by accidentally overwriting the wrong file? Or have you tried to regenerate a figure, only to realise that your code has changed considerably since? Or maybe you felt like you're drowning in different versions of the same file, as you're trying to make sense of `analysis.R`, `analysis_new.R`, `analysis_new_FINAL.R`, `analysis_new_FINALFINAL_UPDATED.R` ?!
 
 If any of these problems sound familiar — or you're just interested in learning git, then this is the course for you. We will learn how to put projects under version control with git, how to travel through time in a repository's history, debug code without worrying about losing it, collaborate with others via GitHub and more.
+
+## Topics
+
+- What version control is and why it matters
+- Tracking changes with git: commits, history and `.gitignore`
+- Having different versions of code with branches and merging them back together
+- Collaborating with others and backing up work via GitHub
+
+## Format
+
+This is an **online course.** Each week you will:
+
+- Watch the **weekly videos** (approx. 45 - 60 min)
+- Review the **course materials** for the week
+- Meet with your **accountability buddy*** (15-20 min)
+- Work on the **tasks of the week**
+- Join the **weekly online meeting** to discuss your progress with the instructor and the other participants (1-1.5 h)
+
+\*Your accountability buddy is a fellow participant you pair up with during the course. You support each other in getting the tasks of the week done.
+
+
+## Prerequisites
+
+- No special skills are required, although computer literacy is of help
+- Willingness to learn new technical skills
+
+## About the Instructor
+
+[Jan Simson](https://simson.io/) is a Postdoctoral Researcher in Statistics at the University of Mannheim and LMU Munich. His research focuses on improving reliability and fairness of AI and machine learning systems. Trained as a software developer before turning to research, he is committed to open science and open source software and regularly teaches workshops on git in University and professional settings. He is a teacher with the [Digital Research Academy](https://digital-research.academy/) and a trained instructor for the [Carpentries](https://carpentries.org/).

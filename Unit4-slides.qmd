@@ -1,6 +1,25 @@
-## U4 Slides {.unnumbered}
+## Slides {.unnumbered}
 
-- 4.1 Advanced GitHub [[slides]](slides/4.1-advanced_github.html)
-- 4.2 Final Notes [[slides]](slides/4.2-final_notes.html)
-- 5.0 Outro [[slides]](slides/5.0-outro.html)
-- Bonus Practical [[slides]](slides/6.0-bonus-practical.html)
+### 4.1 Advanced GitHub {.unnumbered}
+
+<iframe src="slides/4.1-advanced_github.html" width="100%" height="450" style="border: 1px solid #ccc;" title="4.1 Advanced GitHub slides"></iframe>
+
+[Open slides in a new tab](slides/4.1-advanced_github.html){target="_blank"}
+
+### 4.2 Final Notes {.unnumbered}
+
+<iframe src="slides/4.2-final_notes.html" width="100%" height="450" style="border: 1px solid #ccc;" title="4.2 Final Notes slides"></iframe>
+
+[Open slides in a new tab](slides/4.2-final_notes.html){target="_blank"}
+
+### 5.0 Outro {.unnumbered}
+
+<iframe src="slides/5.0-outro.html" width="100%" height="450" style="border: 1px solid #ccc;" title="5.0 Outro slides"></iframe>
+
+[Open slides in a new tab](slides/5.0-outro.html){target="_blank"}
+
+### Bonus Practical {.unnumbered}
+
+<iframe src="slides/6.0-bonus-practical.html" width="100%" height="450" style="border: 1px solid #ccc;" title="Bonus Practical slides"></iframe>
+
+[Open slides in a new tab](slides/6.0-bonus-practical.html){target="_blank"}
