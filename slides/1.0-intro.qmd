@@ -18,7 +18,6 @@ title: "Course Introduction"
 - **Unit 1:** Introduction & Basics
 - **Unit 2:** Branches & More
   - Mid-Point Assignment
-- *Break 🏝️*
 - **Unit 3:** Collaboration via Github
 - **Unit 4:** Advanced Github & Beyond
   - Final Assignment
