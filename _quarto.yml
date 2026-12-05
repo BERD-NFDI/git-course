@@ -46,6 +46,7 @@ book:
 format:
   html:
     theme: flatly
+    css: styles.css
 
 number-depth: 2
 
