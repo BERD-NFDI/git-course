@@ -1,6 +1,5 @@
 ---
-title: "Intro to `git`"
-subtitle: "Block 1.1: What is git?"
+subtitle: "Unit 1.1: What is git?"
 ---
 
 ::: attribution

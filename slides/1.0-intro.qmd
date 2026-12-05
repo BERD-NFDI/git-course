@@ -1,5 +1,4 @@
 ---
-title: "Intro to `git`"
 subtitle: "Course Introduction"
 ---
 
@@ -24,8 +23,6 @@ subtitle: "Course Introduction"
   - Final Assignment
 
 :::
-
-The speed of the class is always a bit variable, so the number of covered topics may differ a bit.
 
 ## Introductions: Who am I? 🙋🏼‍♂️
 

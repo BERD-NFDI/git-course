@@ -1,6 +1,5 @@
 ---
-title: "Intro to `git`"
-subtitle: "Block 4.2: Final Bits"
+subtitle: "Unit 4.2: Final Bits"
 ---
 
 ## Contributing to Open-Source

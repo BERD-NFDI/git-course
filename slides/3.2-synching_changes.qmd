@@ -1,6 +1,5 @@
 ---
-title: "Intro to `git`"
-subtitle: "Block 3.2: Synchronizing Changes"
+subtitle: "Unit 3.2: Synchronizing Changes"
 ---
 
 ## Syncing Changes: Overview

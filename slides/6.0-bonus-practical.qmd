@@ -1,6 +1,5 @@
 ---
-title: "Intro to `git`"
-subtitle: "Bonus Block: Deploying a Website"
+subtitle: "Bonus Unit: Deploying a Website"
 ---
 
 ## Deploying Your Own Website

@@ -1,6 +1,5 @@
 ---
-title: "Intro to `git`"
-subtitle: "Block 1.3: git for *social science*"
+subtitle: "Unit 1.3: git for *social science*"
 ---
 
 ## Git for Social Science ✨
