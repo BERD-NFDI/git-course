@@ -76,8 +76,6 @@ Repository: <https://github.com/microsoft/vscode>
   - Also for reviewing each others changes
 - Many companies require code reviews and using PRs
 
-# Questions?
-
 ## Practical: Pull Requests by Yourself {background-color="black"}
 
 1. Create a new branch `trying-out-pr`

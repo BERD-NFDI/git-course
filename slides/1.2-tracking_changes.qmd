@@ -101,8 +101,6 @@ The default editor in git is (usually) `vim`
   - `git config --global core.editor "code --wait"`
 - For fun: <https://github.com/hakluke/how-to-exit-vim>
 
-# Questions?
-
 ## Tracking changes: Practical (1/2) {background-color="black"}
 
 1. Open VS Code in the directory `git-exercise` you created earlier
@@ -237,10 +235,6 @@ git commit -h
 ```
 
 :::
-
-# Questions?
-
-I'm aware this was a lot to take in.
 
 ## Practical: git Command Library (1){background-color="black"}
 

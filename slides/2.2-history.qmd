@@ -133,8 +133,6 @@ git checkout 795780d
 
 ![The labels in Sourcetree mirror the names within the git CLI](../images/screenshots/sourcetree-test.png)
 
-# Questions?
-
 ## Practical: Time-Travel ⏱️ {background-color="black"}
 
 1. Go back to your Terminal

@@ -65,8 +65,6 @@ git push -u <remote> <branch>
 
 # Demo: Creating a new repository, pulling, pushing  {data-visibility="hidden"}
 
-# Questions?
-
 ## Practical: Adding your own repository to Github {background-color="black"}
 
 1. Create a new repository on GitHub with the name `git-intro-example`
