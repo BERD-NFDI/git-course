@@ -14,3 +14,4 @@ docs/
 **/*.quarto_ipynb
 /transfer-assignment.pdf
 resources/*/*.pdf
+!**/_extensions/**/*.html
