@@ -1,1 +1,40 @@
 # Final Assignment {.unnumbered}
+
+In this final assignment the goal is to publish a repository on GitHub and make it ready to be shared, reused and cited by others.
+
+### Create a Public Repository
+
+Create a **public** repository on GitHub. Ideally this is the project from the [Mid-Point Assignment](Unit2-assignment.qmd) or another real project of yours, e.g. the code accompanying a paper. If you can't make any of your real projects public, an artificial example project also works.
+
+1. Create a public repository on GitHub (or another platform of your choosing e.g., GitLab, Codeberg)
+2. Connect it to your local repository and push your work
+   - You might want to double check your code before making it public
+3. Add a `README.md` describing what the project is about and how to use it (e.g. how to run the analysis)
+
+### License & Citation
+
+1. **Add a `LICENSE` file**: Use <https://choosealicense.com/> to pick a license that fits your project. GitHub can add it for you via *Add file → Create new file* and typing `LICENSE` as the file name.
+2. **Add a `CITATION.cff` file (if you want)** so people know how to cite your work. GitHub will then show a *"Cite this repository"* button on your repository page.
+    - See GitHub's [guide on citation files](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files)
+    - The [cffinit](https://citation-file-format.github.io/cff-initializer-javascript/) tool helps you create the file
+
+::: {.callout-tip}
+
+Get a **DOI** for your repository by connecting it to [Zenodo](https://zenodo.org/), see this [guide](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content)
+
+:::
+
+### Submit via Pull Request
+
+Please submit this assignment the way you could contribute to any public project on GitHub (or another platform): with a pull request.
+
+1. Fork the final assignments repository: **TODO: link**
+2. In your fork, create a new markdown file named `<your-github-username>.md` containing
+    - a link to your repository
+    - one or two sentences describing it
+3. Commit and push your changes
+4. Open a pull request from your fork to the original repository
+
+Please complete the assignment and submit the pull request by **XXXX**. (TODO)
+
+Thank you for participating, and lots of success with `git` (and beyond) in the future! 🎉

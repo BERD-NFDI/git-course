@@ -1,1 +1,44 @@
 # Mid-Point Assignment {.unnumbered}
+
+The goal of this assignment is to now apply `git` to a real project of yours. This could be a data analysis, a software package, a thesis chapter, a data cleaning pipeline, a LaTeX paper, or (almost) anything else you are currently working on.
+
+::: {.callout-tip}
+
+Everything in this assignment happens *locally* on your computer, but if you can choose a repository that you feel comfortable sharing publicly (e.g. on GitHub) it may be useful for the final assignment.
+
+:::
+
+### Put Your Project Under Version Control
+
+1. Pick a project you are currently working on that might benefit from version control.
+  - This does not have to be a software project, anything that is based on raw text files can work e.g. notes or a paper written in LaTeX.
+2. Open a terminal or VS Code in its folder and initialize a repository with `git init`
+
+### Decide What *Not* to Track
+
+Create a `.gitignore` file to control which files are (and which are **not**) tracked by `git`. A good starting point can be this [collection of files](https://github.com/github/gitignore) by `GitHub` for different programming languages (you can copy the contents into your `.gitignore` file).
+
+You can use `git status` to see whether the `.gitignore`-file works as intended.
+
+Some other suggestions includ:
+
+- **Confidential / personal data**, e.g. raw survey responses
+- **Large files**, e.g. big `.csv`, `.dta` or `.parquet` files
+- **Generated output** that can be re-created from your code, e.g. rendered PDFs, figures or LaTeX auxiliary files
+- **Temporary and system files**, e.g. `.Rhistory`, `.RData`, `__pycache__/`, `.ipynb_checkpoints/` or `.DS_Store`
+
+### Track It
+
+Start tracking your work and the different files in the repo, including the `.gitignore`-file.
+
+### Submission
+
+Last, please send an e-mail to [berd-git@simson.io](mailto:berd-git@simson.io) with
+
+1. "git/BERD: Mid-Point Assignment" as the subject
+2. A *brief description* of your repository (2-3 sentences): What is the project about, what kind of files are in it, and what did you decide to ignore?
+3. Whether your project is *confidential* or whether it *can potentially be discussed in the group* as an example use-case of `git` in research
+
+Please complete the assignment and send the email by the **XXXX**. (TODO)
+
+There is no need to send any files or code.
