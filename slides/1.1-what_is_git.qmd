@@ -65,19 +65,13 @@ Git can be used via both a CLI and GUI.
 
 ::::
 
-## CLI vs. GUI?!
+## CLI vs. GUI?! (CLI)
 
-:::: {.columns}
-
-::: {.column width="50%"}
 ![An example of using git in a command line interface (CLI)](../images/screenshots/terminal-empty.png)
-:::
 
-::: {.column width="50%"}
+## CLI vs. GUI?! (GUI)
+
 ![An example of using git in SourceGit, a graphical user interface (GUI)](../images/screenshots/sourcegit.png)
-:::
-
-::::
 
 ## CLI vs. GUI: `git`
 
@@ -162,5 +156,33 @@ git config --global user.name "Your Name"
 # Add your email address
 git config --global user.email "your.email@yourmail.edu"
 ```
+
+Ommitting the last part of the commands (in-between the quotes) will output the current configuration.
+
+## The anatomy of a git command 🔍️
+
+Git commands, like many other CLI tools follow a certain structure:
+
+```bash
+git status
+
+git status --short
+git status -s
+
+git config --global user.name "Your Name"
+```
+
+:::{.fragment}
+
+With `-h` you can get a short help on any git command 🚨
+
+```bash
+git status -h
+git init -h
+```
+
+Use `--help` for a more detailed help output.
+
+:::
 
 {{< include _funding.qmd >}}
