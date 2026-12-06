@@ -2,6 +2,8 @@ subtitle: "Never Lose Your Work (Again): An Introduction to Git for Beginners"
 format:
   green-vortex-revealjs:
     incremental: true
+    transition: none
+    background-transition: none
     logo: ../images/Logo_BERD_Academy.png
     menu:
       # Extra panel in the slide menu linking to the home page and all sections.
