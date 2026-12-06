@@ -1,4 +1,9 @@
 ---
+title-slide-attributes:
+  data-background-video: ../images/backgrounds/unit_3.mp4
+  data-background-video-loop: "true"
+  data-background-video-muted: "true"
+  data-background-color: black
 title: "Unit 3.3: Let's Get Writing"
 ---
 

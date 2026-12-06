@@ -1,4 +1,9 @@
 ---
+title-slide-attributes:
+  data-background-video: ../images/backgrounds/unit_1.mp4
+  data-background-video-loop: "true"
+  data-background-video-muted: "true"
+  data-background-color: black
 title: "Unit 1.2: Tracking Changes in git"
 ---
 

@@ -1,6 +1,6 @@
 subtitle: "Never Lose Your Work (Again): An Introduction to Git for Beginners"
 format:
-  revealjs:
+  green-vortex-revealjs:
     incremental: true
     menu:
       # Extra panel in the slide menu linking to the home page and all sections.
@@ -26,7 +26,3 @@ format:
             </ul>
 revealjs-plugins:
   - attribution
-title-slide-attributes:
-    data-background-image: ../images/backgrounds/yancy-min-842ofHC6MaI-unsplash.jpg
-    data-background-color: black
-    data-background-opacity: "0.3"
