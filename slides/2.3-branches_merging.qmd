@@ -154,56 +154,42 @@ And how to avoid it.
 
 ## Practical: Setup {.nonincremental background-color="black"}
 
-1. Create a new file called `guessing_conflict.txt`
-2. Write the "Question" with the letters A to C into the file, with empty lines in between e.g.
+1. Create a new file called `rock_paper_scissors.txt`
+2. Write the rounds 1 to 3 into the file, with empty lines in between e.g.
 
 ```text
-Question A
+Round 1
 
-Question B
+Round 2
 
-Question C
+Round 3
 
 End.
 ```
 
-## Practical: Setup {.nonincremental background-color="black"}
+3. Commit the file on `main`
 
-3. Create a new branch called `guesses` and check it out
+## Practical: Player 1 {.nonincremental background-color="black"}
+
+You're playing rock-paper-scissors against yourself ✊✋✌️
+
+4. Create a new branch called `player-1` and check it out
     - Double check whether you checked out the correct branch with `git status`
-4. We're done with the preparations
+5. Write Player 1's move (rock, paper or scissors) below each round
+6. Commit Player 1's moves
 
-## Practical: Guessing Game {.nonincremental background-color="black"}
+## Practical: Player 2 {.nonincremental background-color="black"}
 
-Write your guess below the line with the matching letter.
+7. Check out the `main` branch again – Player 1's moves are gone
+8. Write Player 2's moves below each round (no peeking! 🙈)
+9. Commit Player 2's moves
 
-a) What percentage of developers report using git for version control in 2025?
-b) What fraction of long distance trains in Germany were on time in May 2026? 
-c) How many liters of Beer have been drunken at the Oktoberfest in Munich in 2019? 🍻
+## Practical: The Actual Conflict {.nonincremental background-color="black"}
 
-## Practical: Guessing Game Answers {.nonincremental background-color="black"}
-
-5. Check out the `main` branch again
-6. Write down the actual answers below the letters in the now empty file again
-
-```text
-Question A 🧑🏻‍💻 git users [^1]
-93%
-Question B 🚂 Trains on time [^2]
-61.2%
-Question C 🍻 Liters of beer [^3]
-7,850,200
-```
-
-[^1]: https://stackoverflow.blog/2023/01/09/beyond-git-the-other-version-control-systems-developers-use/
-[^2]: https://www.deutschebahn.com/de/konzern/konzernprofil/zahlen_fakten/puenktlichkeitswerte-6878476
-[^3]: https://opendata.muenchen.de/tr/dataset/oktoberfest
-
-## Practical: The Actual Conflcit {.nonincremental background-color="black"}
-
-7. Use `git merge` to merge the `guesses` branch into your `main` branch
-8. Explore the files in the resulting merge conflict
-9. Resolve the merge conflict
+10. Use `git merge` to merge the `player-1` branch into your `main` branch
+11. Explore the file in the resulting merge conflict
+12. Resolve the merge conflict by writing down the winner of each round
+13. Commit the resolution to finish the merge
 
 ## 🎉 Bonus: Rebasing - The Alternative to Merging
 
