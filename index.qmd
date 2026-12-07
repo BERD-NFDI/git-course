@@ -36,3 +36,7 @@ This is an **online course.** Each week you will:
 ## About the Instructor
 
 [Jan Simson](https://simson.io/) is a Postdoctoral Researcher in Statistics at the University of Mannheim and LMU Munich. His research focuses on improving reliability and fairness of AI and machine learning systems. Trained as a software developer before turning to research, he is committed to open science and open source software and regularly teaches workshops on git in University and professional settings. He is a teacher with the [Digital Research Academy](https://digital-research.academy/) and a trained instructor for the [Carpentries](https://carpentries.org/).
+
+## License
+
+Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
