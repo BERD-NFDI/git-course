@@ -5,6 +5,8 @@ title-slide-attributes:
   data-background-video-muted: "true"
   data-background-color: black
 title: "Unit 1.2: Tracking Changes in git"
+filters:
+  - git-sandbox
 ---
 
 ## The 3 Levels of Changes in git
@@ -22,6 +24,16 @@ title: "Unit 1.2: Tracking Changes in git"
 Files are added to the staging area with <br> `git add <path to file or directory>`
 
 All files in the staging area are commited with <br> `git commit`
+
+## Tracking Changes: The Loop in Action
+
+```git-sandbox
+id: git-loop
+title: Edit, add, commit
+prompt: "~/git-exercise $"
+tree-view: false
+panel-tabs: [files, history]
+```
 
 ## Tracking Changes: `git add`
 
