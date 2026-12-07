@@ -2,6 +2,11 @@
   max-height: 36px;
 }
 
+:root {
+  --berd-green: #2b6e40;
+}
+
 .navbar {
-  border-bottom: 2px solid var(--bs-link-color);
+  border-bottom: 2px solid var(--berd-green);
+}
 }
