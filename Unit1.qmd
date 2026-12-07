@@ -21,7 +21,9 @@ Download and install [Visual Studio Code](https://code.visualstudio.com/download
 
 These exercises accompany the videos and slides of this unit. Throughout the course we will keep working in the same `git-exercise` directory, so make sure to complete the exercises in order.
 
+::: {.callout-tip}
 Completing the exercises is not mandatory, but highly recommended to get practical experience with using git. If you have any questions or problems, you can always ask them in the *weekly meeting*.
+:::
 
 #### Configuring git
 
@@ -80,9 +82,11 @@ Let's build a small library of git commands in a text file. We will use the same
 
 ## Resources
 
+Every week, this section contains further optional resources and readings, providing additional information on what we covered in the unit and sometimes going beyond.
+
 - Getting started with git
   - [Pro Git](https://git-scm.com/book/en/v2), the free official git book: Chapters 1 and 2 cover everything from this unit
   - [Version Control with Git](https://swcarpentry.github.io/git-novice/), a beginner-friendly lesson by the Software Carpentry
   - [Git Cheat Sheet](https://education.github.com/git-cheat-sheet-education.pdf) by GitHub
 - [Using git in VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview)
-- [How to Write a Git Commit Message](https://cbea.ms/git-commit/)
+- [How to Write a Git Commit Message](https://cbea.ms/git-commit/): Even when you've already been working with git, this can be a great read to level up your commit messages
