@@ -107,5 +107,10 @@ Sources: [Stack Overflow](https://stackoverflow.blog/2023/01/09/beyond-git-the-o
 
 ## Resources
 
-TODO
-
+- [Collection of `.gitignore` templates](https://github.com/github/gitignore) for many languages and tools (e.g. `R.gitignore`, `Python.gitignore`)
+- [Pro Git](https://git-scm.com/book/en/v2)
+  - [Viewing the Commit History](https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History)
+  - [Branching chapter](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
+- Merge conflicts
+  - [Merge conflicts tutorial](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts) by Atlassian
+  - [Resolving merge conflicts in VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview#_merge-conflicts)

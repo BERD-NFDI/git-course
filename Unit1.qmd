@@ -80,4 +80,9 @@ Let's build a small library of git commands in a text file. We will use the same
 
 ## Resources
 
-TODO
+- Getting started with git
+  - [Pro Git](https://git-scm.com/book/en/v2), the free official git book: Chapters 1 and 2 cover everything from this unit
+  - [Version Control with Git](https://swcarpentry.github.io/git-novice/), a beginner-friendly lesson by the Software Carpentry
+  - [Git Cheat Sheet](https://education.github.com/git-cheat-sheet-education.pdf) by GitHub
+- [Using git in VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview)
+- [How to Write a Git Commit Message](https://cbea.ms/git-commit/)

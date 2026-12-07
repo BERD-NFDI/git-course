@@ -28,7 +28,12 @@ Continue working in your `git-intro-example` repository on GitHub.
 
 ## Resources
 
-TODO
+- Pull requests
+  - [About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) in the GitHub Docs
+  - [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow), a simple branch & pull request based workflow
+  - [First Contributions](https://github.com/firstcontributions/first-contributions): Practice making your first pull request to a public project
+- [Choose a License](https://choosealicense.com/)
+- [Version Control](https://book.the-turing-way.org/reproducible-research/vcs) in *The Turing Way*, a handbook for reproducible research
 
 ### Further Reading
 
@@ -39,4 +44,9 @@ Further reading beyond the contents of the course:
 - Using git with data
   - [dvc](https://dvc.org/): Data Version Control
   - [git lfs](https://git-lfs.github.com/): Git Large File Storage
+- GitHub Pages: Free website hosting straight from a repository
+  - [GitHub Pages documentation](https://docs.github.com/en/pages)
+  - [Publishing a Quarto website to GitHub Pages](https://quarto.org/docs/publishing/github-pages.html)
+- GitHub Actions: Automatically run code (e.g. tests, rendering reports) on every push
+  - [Quickstart for GitHub Actions](https://docs.github.com/en/actions/writing-workflows/quickstart)
 - Follow-up course: <https://simson.io/advanced-git/>

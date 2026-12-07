@@ -55,5 +55,14 @@ Examples of READMEs for inspiration:
 
 ## Resources
 
-TODO
-
+- [Working with Remotes](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes) in Pro Git
+- GitHub
+  - [GitHub Docs: Getting started](https://docs.github.com/en/get-started)
+  - [Connecting to GitHub with SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
+- Alternatives to GitHub
+  - [GitLab](https://gitlab.com/): popular, self-hostable (many universities host this themselves)
+  - [Codeberg](https://codeberg.org/): Non-profit, community-run platform based in Germany
+- Markdown & READMEs
+  - [Markdown Guide: Basic Syntax](https://www.markdownguide.org/basic-syntax/)
+  - [Writing and formatting on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+  - [Make a README](https://www.makeareadme.com/)
