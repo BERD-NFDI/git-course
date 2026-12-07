@@ -81,4 +81,16 @@ title: "Course Introduction"
     - Create a new file `test.txt` and write in it <br> `Hello World!`
 :::
 
+## Git in Research ✨
+
+There are several ways git can be useful for research:
+
+- Evolution and provenance of data and code
+- Collaboration with others
+  - Analysis code
+  - Paper writing
+- Sharing code
+- Websites (via GitHub)
+- Project Management (e.g. JOSS)
+
 {{< include _funding.qmd >}}

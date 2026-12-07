@@ -37,6 +37,12 @@ title: "Unit 4.2: Final Bits"
 - You can automatically run code via [GitHub Actions](https://github.com/features/actions)
 - You can get all sorts of goodies via the [GitHub Student Pack](https://education.github.com/pack)
 
+## Tracking (Small) Datasets 📊
+
+- Git can be used to track changes in data
+  - [Git Scraping](https://simonwillison.net/2020/Oct/9/git-scraping/): e.g. <https://github.com/simonw/ca-fires-history>
+- Due to the weaknesses / strengths discussed in the beginning this works best for small datasets (e.g., CSV files)
+
 ## Advanced Github: Pages
 
 - One of the coolest features of GitHub is that you can host your own website there for free
@@ -45,6 +51,32 @@ title: "Unit 4.2: Final Bits"
   - \<your_gh_username\>.github.io/\<your_repo_name\>
 - Special repository name: \<your_gh_username\>.github.io
   - To create a personal website
+
+## Project Websites 🌐
+
+If you are working on a larger project, it can be helpful to have a website to publicize your work.
+
+This can be done for free via *GitHub Pages*, which allows you to host a website directly from a GitHub repository.
+
+e.g. <https://nvlabs.github.io/Sana/>
+
+## More Websites ✨
+
+You can also use GitHub Pages to host your own personal website, e.g., <https://jansim.github.io/>. Several [themes](https://github.com/alshedivat/al-folio) are available to make this easier.
+
+Pages can also be helpful for workshops, both for [research](https://github.com/pluralistic-alignment/pluralistic-alignment.github.io) and [educational](https://github.com/carpentries/workshop-template) workshops.
+
+## Project Management 📋
+
+Websites like GitHub come with several tools to manage collaboration, including project management via tracking, discussion and organization of *issues*.
+
+::: {.fragment .fade-in}
+
+The open journals (JOSS, JOSE) use this system to handle the full peer review process (non-blind).
+
+<https://github.com/openjournals/joss/issues>
+
+:::
 
 ## Final Summary
 
