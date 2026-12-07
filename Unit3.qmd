@@ -2,11 +2,11 @@
 
 ## Required Setup
 
-If you haven't done so already, please follow the instructions in the following guide to set up your GitHub account and SSH authentication: [How to Setup SSH authentication for GitHub](resources/ssh/index.html), by [Mike Croucher & Malika Ihle](https://github.com/lmu-osc/Introduction-RStudio-Git-GitHub)
+If you haven't done so already (e.g. because you worked with GitHub in the past), please follow the instructions in the following guide to set up your GitHub account and SSH authentication: [How to Setup SSH authentication for GitHub](resources/ssh/index.html), by [Mike Croucher & Malika Ihle](https://github.com/lmu-osc/Introduction-RStudio-Git-GitHub)
 
 ## Practical Exercises
 
-Continue working in the `git-exercise` repository from the previous units.
+Please continue working in the `git-exercise` repository from the previous units.
 
 #### Cloning a Repository
 
@@ -14,7 +14,7 @@ This exercise checks whether your SSH authentication with GitHub works (see Requ
 
 1. Go to the website of the course repository: <https://github.com/BERD-NFDI/git-course>
 2. Copy the **SSH** clone URL from the repository's website (Code button)
-3. In the terminal, navigate up one folder (`cd ..`) so you are in your `repositories` folder
+3. In the terminal, navigate up one folder (`cd ..`) so you are in your `repositories` folder. Alternatively, you can open `repositories` in VS Code and then open a terminal in there
 4. Clone the repository with `git clone <URL>` to check whether you can authenticate with GitHub
 5. Go back to the `git-exercise` folder (`cd git-exercise`)
 
@@ -40,7 +40,7 @@ Examples of READMEs for inspiration:
 - <https://github.com/microsoft/vscode>
 - <https://github.com/iterative/dvc>
 
-#### Collaboration (with your Accountability Buddy)
+#### Optional: Collaboration (with your Accountability Buddy)
 
 1. One of you adds the other to their `git-intro-example` repository
     - Via the GitHub UI (Settings → Collaborators, with write privileges)
