@@ -4,7 +4,7 @@
 
 Continue working in your `git-intro-example` repository on GitHub.
 
-### 1. Pull Requests by Yourself
+#### Pull Requests by Yourself
 
 1. Create a new branch `trying-out-pr`
     - Make sure to also checkout that branch, you can check whether you're on it with `git status`
@@ -14,7 +14,7 @@ Continue working in your `git-intro-example` repository on GitHub.
 5. Merge the changes via the pull request on GitHub
 6. Pull the merged changes into your local `main` branch
 
-### 2. Collaborating via Pull Requests (with your Accountability Buddy)
+#### Collaborating via Pull Requests (with your Accountability Buddy)
 
 1. One of you adds the other as a collaborator to their `git-intro-example` repository (if you have not done so already in Unit 3)
 2. Each of you picks a git topic from the course (e.g. branches, `.gitignore`, merge conflicts) and creates a new branch for it
@@ -26,7 +26,7 @@ Continue working in your `git-intro-example` repository on GitHub.
 6. Approve the pull request when you're done and all changes are implemented
 7. Merge the edits into the repository (you may have to resolve a merge conflict along the way!)
 
-### 🎉 Bonus: Your Own Website
+#### 🎉 Bonus: Your Own Website
 
 1. Go to <https://github.com/arifszn/gitprofile>
 2. Fork the repository

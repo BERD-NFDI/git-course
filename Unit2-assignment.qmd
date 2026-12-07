@@ -2,19 +2,21 @@
 
 The goal of this assignment is to now apply `git` to a real project of yours. This could be a data analysis, a software package, a thesis chapter, a data cleaning pipeline, a LaTeX paper, or (almost) anything else you are currently working on.
 
+Besides this assignment (which is required for completing the course), please don't forget to have a look at this week's [practical exercises](Unit2.qmd#practical-exercises) to get comfortable working with branches.
+
 ::: {.callout-tip}
 
 Everything in this assignment happens *locally* on your computer, but if you can choose a repository that you feel comfortable sharing publicly (e.g. on GitHub) it may be useful for the final assignment.
 
 :::
 
-### Put Your Project Under Version Control
+#### Put Your Project Under Version Control
 
 1. Pick a project you are currently working on that might benefit from version control.
   - This does not have to be a software project, anything that is based on raw text files can work e.g. notes or a paper written in LaTeX.
 2. Open a terminal or VS Code in its folder and initialize a repository with `git init`
 
-### Decide What *Not* to Track
+#### Decide What *Not* to Track
 
 Create a `.gitignore` file to control which files are (and which are **not**) tracked by `git`. A good starting point can be this [collection of files](https://github.com/github/gitignore) by `GitHub` for different programming languages (you can copy the contents into your `.gitignore` file).
 
@@ -27,11 +29,11 @@ Some other suggestions includ:
 - **Generated output** that can be re-created from your code, e.g. rendered PDFs, figures or LaTeX auxiliary files
 - **Temporary and system files**, e.g. `.Rhistory`, `.RData`, `__pycache__/`, `.ipynb_checkpoints/` or `.DS_Store`
 
-### Track It
+#### Track It
 
 Start tracking your work and the different files in the repo, including the `.gitignore`-file.
 
-### Submission
+#### Submission
 
 Last, please send an e-mail to [berd-git@simson.io](mailto:berd-git@simson.io) with
 

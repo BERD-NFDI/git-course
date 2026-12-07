@@ -2,9 +2,9 @@
 
 ## Practical Exercises
 
-Continue working in the `git-exercise` repository from Unit 1.
+Please continue working in the `git-exercise` repository from Unit 1.
 
-### 1. Ignoring Files
+#### Ignoring Files
 
 1. Go back to your VS Code Terminal in `git-exercise`
 2. Search online for a git cheatsheet (it should be a PDF file)
@@ -12,7 +12,7 @@ Continue working in the `git-exercise` repository from Unit 1.
 4. Create a new `.gitignore` file to ignore only this cheatsheet
 5. Commit the `.gitignore` file
 
-### 2. Seeing History
+#### Seeing History
 
 1. Go back to your Terminal
 2. Open the `git log` of your repository
@@ -20,7 +20,7 @@ Continue working in the `git-exercise` repository from Unit 1.
 4. Copy the commit hash of the 2nd commit you made in the repository
 5. Also explore the git history in a GUI
 
-### 3. Time-Travel ⏱️
+#### Time-Travel
 
 1. Go back to your Terminal
 2. Open the `git log` of your repository
@@ -29,7 +29,7 @@ Continue working in the `git-exercise` repository from Unit 1.
 5. Checkout your very first commit through its hash
 6. Go back to your `main` branch again
 
-### 4. Branches and Merging
+#### Branches and Merging
 
 1. Go back to your Terminal in `git-exercise`
 2. Create a new branch called `new-feature`
@@ -39,7 +39,7 @@ Continue working in the `git-exercise` repository from Unit 1.
 5. Merge the `new-feature` branch into `main`
 6. Repeat all the above steps (with a different branch name & commit) using a GUI
 
-### 5. Creating & Resolving a Merge Conflict
+#### Creating & Resolving a Merge Conflict
 
 In this exercise you will deliberately create a merge conflict by writing *different* text into the *same* lines of a file on two different branches – and then resolve it.
 
@@ -100,7 +100,7 @@ Sources: [Stack Overflow](https://stackoverflow.blog/2023/01/09/beyond-git-the-o
 12. Resolve the merge conflict, e.g. using VS Code or SourceTree (keeping both your guesses and the answers is a valid resolution, too!)
 13. Commit the resolution to finish the merge and look at the result with `git log`
 
-### 🎉 Bonus: *learngitbranching*
+#### 🎉 Bonus: *learngitbranching*
 
 1. Go to <https://learngitbranching.js.org/>
 2. Finish Lessons 1, 2 and 3 on the website

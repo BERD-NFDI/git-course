@@ -2,7 +2,9 @@
 
 In this final assignment the goal is to publish a repository on GitHub and make it ready to be shared, reused and cited by others.
 
-### Create a Public Repository
+Besides this assignment (which is required for completing the course), please don't forget to have a look at this week's [practical exercises](Unit4.qmd#practical-exercises) to try out pull requests by yourself.
+
+#### Create a Public Repository
 
 Create a **public** repository on GitHub. Ideally this is the project from the [Mid-Point Assignment](Unit2-assignment.qmd) or another real project of yours, e.g. the code accompanying a paper. If you can't make any of your real projects public, an artificial example project also works.
 
@@ -11,7 +13,7 @@ Create a **public** repository on GitHub. Ideally this is the project from the [
    - You might want to double check your code before making it public
 3. Add a `README.md` describing what the project is about and how to use it (e.g. how to run the analysis)
 
-### License & Citation
+#### License & Citation
 
 1. **Add a `LICENSE` file**: Use <https://choosealicense.com/> to pick a license that fits your project. GitHub can add it for you via *Add file → Create new file* and typing `LICENSE` as the file name.
 2. **Add a `CITATION.cff` file (if you want)** so people know how to cite your work. GitHub will then show a *"Cite this repository"* button on your repository page.
@@ -24,7 +26,7 @@ Get a **DOI** for your repository by connecting it to [Zenodo](https://zenodo.or
 
 :::
 
-### Submit via Pull Request
+#### Submit via Pull Request
 
 Please submit this assignment the way you could contribute to any public project on GitHub (or another platform): with a pull request.
 
