@@ -103,8 +103,9 @@ Only branches with a shared history can be merged, but this should (almost) alwa
 
 <iframe src="https://learngitbranching.js.org/?NODEMO?" width="100%" height="560" style="border: none;"></iframe>
 
-## Practical: Branches and merging {.nonincremental background-color="black"}
+## Practical: Branches and merging {background-color="black"}
 
+::: {.nonincremental}
 1. Go back to your Terminal in `git-exercise`
 2. Create a new branch called `new-feature`
   - Make sure to also checkout that branch, you can check whether you're on it with `git status`
@@ -112,6 +113,7 @@ Only branches with a shared history can be merged, but this should (almost) alwa
 4. Go back to `main`
 6. Merge the `new-feature` branch into `main`
 7. Repeat all the above steps (with a different branch name & commit) using a GUI
+:::
 
 # The Ugly Side of `git`: Merge Conflicts {background-color="black" background-opacity="0.5" background-image="../images/backgrounds/chris-sabor-qlaot0VrqTM-unsplash.jpg"}
 
@@ -150,10 +152,11 @@ And how to avoid it.
 
 # DEMO: Resolving merge conflicts in VS Code and SourceGit
 
-# *Practical:* Creating & Resolving a Merge Conflict {.nonincremental background-color="black"}
+# *Practical:* Creating & Resolving a Merge Conflict {background-color="black"}
 
-## Practical: Setup {.nonincremental background-color="black"}
+## Practical: Setup {background-color="black"}
 
+::: {.nonincremental}
 1. Create a new file called `rock_paper_scissors.txt`
 2. Write the rounds 1 to 3 into the file, with empty lines in between e.g.
 
@@ -168,28 +171,35 @@ End.
 ```
 
 3. Commit the file on `main`
+:::
 
-## Practical: Player 1 {.nonincremental background-color="black"}
+## Practical: Player 1 {background-color="black"}
 
+::: {.nonincremental}
 You're playing rock-paper-scissors against yourself ✊✋✌️
 
 4. Create a new branch called `player-1` and check it out
     - Double check whether you checked out the correct branch with `git status`
 5. Write Player 1's move (rock, paper or scissors) below each round
 6. Commit Player 1's moves
+:::
 
-## Practical: Player 2 {.nonincremental background-color="black"}
+## Practical: Player 2 {background-color="black"}
 
+::: {.nonincremental}
 7. Check out the `main` branch again – Player 1's moves are gone
 8. Write Player 2's moves below each round (no peeking! 🙈)
 9. Commit Player 2's moves
+:::
 
-## Practical: The Actual Conflict {.nonincremental background-color="black"}
+## Practical: The Actual Conflict {background-color="black"}
 
+::: {.nonincremental}
 10. Use `git merge` to merge the `player-1` branch into your `main` branch
 11. Explore the file in the resulting merge conflict
 12. Resolve the merge conflict by writing down the winner of each round
 13. Commit the resolution to finish the merge
+:::
 
 ## 🎉 Bonus: Rebasing - The Alternative to Merging
 

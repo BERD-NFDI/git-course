@@ -36,13 +36,15 @@ git log
 
 You can move up and down with the arrow keys and leave the log view by pressing `q`.
 
-## Practical: Seeing History {.nonincremental background-color="black"}
+## Practical: Seeing History {background-color="black"}
 
+::: {.nonincremental}
 1. Go back to your Terminal
 2. Open the `git log` of your respository
 3. Navigate up and down in the history
 4. Copy the commit hash of the 2nd commit you made in the repository
 5. Also explore the git history in a GUI
+:::
 
 # *Properly* Traveling Through Time: <br> `git checkout`  {background-color="black" background-opacity="0.5" background-video="../images/backgrounds/time-travel15327417_1920_1080_30fps.mp4" background-video-loop="true" background-video-muted="true"}
 
@@ -138,12 +140,14 @@ git checkout 795780d
 
 ![The labels in SourceGit mirror the names within the git CLI](../images/screenshots/sourcegit.png)
 
-## Practical: Time-Travel ⏱️ {.nonincremental background-color="black"}
+## Practical: Time-Travel ⏱️ {background-color="black"}
 
+::: {.nonincremental}
 1. Go back to your Terminal
 2. Open the `git log` of your respository
 3. *Checkout* the previous commit using `HEAD~1`
 4. Go back to your `main` branch
 5. Checkout your very first commit through its hash
+:::
 
 {{< include _funding.qmd >}}

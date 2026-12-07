@@ -7,14 +7,16 @@ title: "Bonus Unit: Deploying a Website"
 - You can host your own website for free on GitHub / GitLab Pages 
 - Also very useful for hosting technical documentation for your projects
 
-## Practical: Your Own Website {.nonincremental background-color="black"}
+## Practical: Your Own Website {background-color="black"}
 
+::: {.nonincremental}
 1. Go to <https://github.com/arifszn/gitprofile>
 2. Fork the repository
 3. Enable GitHub Pages (→ Settings)
 4. Enable GitHub Actions (→ Actions)
 5. Look at the website at `https://<your-username>.github.io/gitprofile/`
 6. Configure `gitprofile.config.ts`
+:::
 
 
 {{< include _funding.qmd >}}

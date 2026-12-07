@@ -139,12 +139,14 @@ git status
 
 With `git init` we turn the *directory* into a *repository*.
 
-## Practical: init {.nonincremental background-color="black"}
+## Practical: init {background-color="black"}
 
+::: {.nonincremental}
 1. Identify the filepath of the **directory** you created earlier.
 2. Open the Terminal (or Git Bash on Windows) in VS Code
 3. Use `git init` to initialize a new repository there
 4. Keep VS Code open in this directory for later
+:::
 
 ## One more thing: `git config` ⚙️
 

@@ -116,12 +116,14 @@ git remote -h
 :::
 :::
 
-## Practical: Cloning a Repository {.nonincremental background-color="black"}
+## Practical: Cloning a Repository {background-color="black"}
 
+::: {.nonincremental}
 1. Go to the website of the course repository: <https://github.com/BERD-NFDI/git-course>
 2. Copy the **SSH** clone URL from the repository's website (Code button)
    - This will only work when authentication works
 3. In the terminal, navigate up one folder (`cd ..`)
 4. Clone the repository `git clone <URL>`
+:::
 
 {{< include _funding.qmd >}}
