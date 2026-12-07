@@ -40,6 +40,10 @@ Normal text
 
 ![Example of the markdown code from before, but now rendered](../images/screenshots/markdown.png)
 
+## Markdown: Try It Yourself
+
+<iframe src="https://simson.io/tools/markdown-editor/?titlebar=0&view=side-by-side" class="r-stretch" width="100%" style="border: none;"></iframe>
+
 ## Practical: README 📚️ {.nonincremental background-color="black"}
 
 1. Add a `README` to your `git-example` repository
