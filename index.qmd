@@ -39,4 +39,4 @@ This is an **online course.** Each week you will:
 
 ## License
 
-Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The contents of this course are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) unless noted otherwise.
