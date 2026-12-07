@@ -12,7 +12,7 @@ book:
   author:
     - name: Jan Simson
       orcid: 0000-0002-9406-7761
-  repo-url: https://github.com/jansim/intro-to-git
+  repo-url: https://github.com/BERD-NFDI/git-course
   chapters:
   - index.qmd
   - part: Unit1.qmd

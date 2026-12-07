@@ -20,42 +20,41 @@ collaborate with others via GitHub.
 
 - Unit 1: Introduction & Basics
   - 1.0 Intro
-    [\[slides\]](https://simson.io/intro-to-git/slides/1.0-intro.html)
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/1.0-intro.html)
   - 1.1 What is git?
-    [\[slides\]](https://simson.io/intro-to-git/slides/1.1-what_is_git.html)
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/1.1-what_is_git.html)
   - 1.2 Tracking Changes
-    [\[slides\]](https://simson.io/intro-to-git/slides/1.2-tracking_changes.html)
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/1.2-tracking_changes.html)
 - Unit 2: Branches & More
   - 2.1 .gitignore
-    [\[slides\]](https://simson.io/intro-to-git/slides/2.1-gitignore.html)
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/2.1-gitignore.html)
   - 2.2 History
-    [\[slides\]](https://simson.io/intro-to-git/slides/2.2-history.html)
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/2.2-history.html)
   - 2.3 Branches & Merging
-    [\[slides\]](https://simson.io/intro-to-git/slides/2.3-branches_merging.html)
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/2.3-branches_merging.html)
 - Unit 3: Collaboration via Github
   - 3.1 What is GitHub?
-    [\[slides\]](https://simson.io/intro-to-git/slides/3.1-what_is_github.html)
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/3.1-what_is_github.html)
   - 3.2 Synching Changes
-    [\[slides\]](https://simson.io/intro-to-git/slides/3.2-synching_changes.html)
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/3.2-synching_changes.html)
   - 3.3 Markdown
-    [\[slides\]](https://simson.io/intro-to-git/slides/3.3-markdown.html)
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/3.3-markdown.html)
 - Unit 4: Advanced Github & Beyond
   - 4.1 Advanced GitHub
-    [\[slides\]](https://simson.io/intro-to-git/slides/4.1-advanced_github.html)
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/4.1-advanced_github.html)
   - 4.2 Final Notes
-    [\[slides\]](https://simson.io/intro-to-git/slides/4.2-final_notes.html)
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/4.2-final_notes.html)
 - Bonus Practical
-  [\[slides\]](https://simson.io/intro-to-git/slides/6.0-bonus-practical.html)
+  [\[slides\]](https://berd-nfdi.github.io/git-course/slides/6.0-bonus-practical.html)
 
 <!-- *: Since they have to be manually generated, the PDF version of slides may be slightly outdated. Please refer to [this guide](https://revealjs.com/pdf-export/), on how to export your own PDF version from the online slides. -->
 
 ### Supporting Documents
 
 - Supplementary [student information
-  sheet](https://simson.io/intro-to-git/resources/student-info/student-info.pdf)
-- How to Setup SSH authentication for GitHub
-  [\[PDF\]](https://simson.io/intro-to-git/resources/ssh/how-to-setup-github-ssh.pdf)
-  [\[HTML\]](https://simson.io/intro-to-git/resources/ssh/)
+  sheet](https://berd-nfdi.github.io/git-course/resources/student-info/student-info.html)
+- [How to Setup SSH authentication for
+  GitHub](https://berd-nfdi.github.io/git-course/resources/ssh/)
   - By [Mike Croucher & Malika
     Ihle](https://github.com/lmu-osc/Introduction-RStudio-Git-GitHub)
 - Git Cheatsheet [\[PDF\]](resources/git-cheat-sheet-education.pdf)
@@ -63,14 +62,6 @@ collaborate with others via GitHub.
 
 ## Links
 
-- Repositories used in the Course
-  - [Git Scavenger
-    Hunt](https://github.com/open-teaching/git-scavenger-hunt)
-  - [GitHub Pages
-    Template](https://github.com/open-teaching/gh-pages-template)
-  - [Collaborative Course
-    Summary](https://github.com/open-teaching/git-course-summary-ws22)
-    - Note: This repository may be turned private in the future.
 - Guides to review & refresh your knowledge
   - <https://gitimmersion.com>
   - <https://github.com/git-guides>

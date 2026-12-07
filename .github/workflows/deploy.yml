@@ -31,8 +31,6 @@ jobs:
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
-        with:
-          tinytex: true
 
       - name: Render website (book, slides & handouts)
         run: ./render.sh
