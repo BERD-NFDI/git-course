@@ -22,7 +22,7 @@ Create a **public** repository on GitHub. Ideally this is the project from the [
 
 ::: {.callout-tip}
 
-Get a **DOI** for your repository by connecting it to [Zenodo](https://zenodo.org/), see this [guide](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content)
+Get a **DOI** for your repository by connecting it to [Zenodo](https://zenodo.org/), see this [guide](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content). Please only do this for a real project.
 
 :::
 
@@ -30,13 +30,13 @@ Get a **DOI** for your repository by connecting it to [Zenodo](https://zenodo.or
 
 Please submit this assignment the way you could contribute to any public project on GitHub (or another platform): with a pull request.
 
-1. Fork the final assignments repository: **TODO: link**
+1. **Fork** the final assignments repository: <https://github.com/jansim/BERD-course-final-assignment>.
 2. In your fork, create a new markdown file named `<your-github-username>.md` containing
     - a link to your repository
     - one or two sentences describing it
 3. Commit and push your changes
 4. Open a pull request from your fork to the original repository
 
-Please complete the assignment and submit the pull request by **XXXX**. (TODO)
+Please complete the assignment by submitting the pull request by **XXXX**. (TODO)
 
 Thank you for participating, and lots of success with `git` (and beyond) in the future! 🎉

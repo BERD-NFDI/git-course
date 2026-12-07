@@ -26,15 +26,6 @@ Continue working in your `git-intro-example` repository on GitHub.
 6. Approve the pull request when you're done and all changes are implemented
 7. Merge the edits into the repository (you may have to resolve a merge conflict along the way!)
 
-#### 🎉 Bonus: Your Own Website
-
-1. Go to <https://github.com/arifszn/gitprofile>
-2. Fork the repository
-3. Enable GitHub Pages (→ Settings)
-4. Enable GitHub Actions (→ Actions)
-5. Look at the website at `https://<your-username>.github.io/gitprofile/`
-6. Configure `gitprofile.config.ts`
-
 ## Resources
 
 TODO
