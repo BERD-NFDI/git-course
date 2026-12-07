@@ -7,9 +7,8 @@ cd "$(dirname "$0")"
 
 quarto render  # the book -> docs/
 
-for f in slides/*.qmd resources/*/*.qmd transfer-assignment.qmd; do
+for f in slides/*.qmd resources/*/*.qmd; do
   quarto render "$f"
 done
 
 rsync -a --exclude='*.qmd' --exclude='_metadata.yml' slides resources images docs/
-cp transfer-assignment.pdf docs/
