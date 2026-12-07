@@ -28,6 +28,7 @@ title: "Unit 1.1: What is git?"
   - Fast (like, really fast)
   - History allows you to go back and understand changes or revert when there are problems
   - Reproducibility
+  - No hidden changes / edits (=> AI 🤖)
 
 ## What is git? Strengths & *Weaknesses*
 
