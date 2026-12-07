@@ -46,6 +46,7 @@ book:
 format:
   html:
     theme: flatly
+    linkcolor: "#2b6e40"
     css: styles.css
 
 number-depth: 2
