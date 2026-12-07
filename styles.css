@@ -9,4 +9,114 @@
 .navbar {
   border-bottom: 2px solid var(--berd-green);
 }
+
+.sidebar-item-toggle {
+  display: none;
+}
+
+/* Sidebar as a git commit graph: main trunk + one branch per unit (green-vortex ramp) */
+#quarto-sidebar .sidebar-menu-container > ul {
+  --trunk: var(--berd-green);
+  --branch: #005c31; /* fallback if a unit is added beyond the four coloured below */
+  position: relative;
+  padding-left: 1.5rem;
+}
+#quarto-sidebar .sidebar-menu-container > ul::before {
+  content: "";
+  position: absolute;
+  left: calc(0.5rem - 1px);
+  top: 1rem;
+  bottom: -0.5rem; /* reach the last merge commit */
+  border-left: 2px solid var(--trunk);
+}
+/* last unit collapsed: no merge commit below it, so end the trunk at its circle */
+#quarto-sidebar .sidebar-menu-container > ul:has(> li:last-child [aria-expanded="false"])::before {
+  bottom: 0.9rem;
+}
+#quarto-sidebar .sidebar-menu-container > ul > li:nth-child(2) { --branch: #7be091; }
+#quarto-sidebar .sidebar-menu-container > ul > li:nth-child(3) { --branch: #2fb26a; }
+#quarto-sidebar .sidebar-menu-container > ul > li:nth-child(4) { --branch: #2b6e40; }
+#quarto-sidebar .sidebar-menu-container > ul > li:nth-child(5) { --branch: #005c31; }
+
+/* Commits */
+#quarto-sidebar .sidebar-item-container { position: relative; }
+#quarto-sidebar .sidebar-item-container::before {
+  content: "";
+  position: absolute;
+  left: -1.4rem;
+  top: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  transform: translateY(-50%);
+  border: 2px solid var(--trunk);
+  border-radius: 50%;
+  background: #fff;
+  z-index: 1;
+}
+#quarto-sidebar .sidebar-item-container:has(.sidebar-link.active)::before {
+  background: var(--trunk);
+}
+
+/* Branches: fork out of the unit's commit, run alongside, merge back into a merge commit */
+#quarto-sidebar ul.sidebar-section.depth1 {
+  position: relative;
+  padding-left: 1.5rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0;
+  margin-bottom: 1.1rem;
+}
+/* last item ends flush with the list, so the merge segment below can be placed from it */
+#quarto-sidebar ul.sidebar-section.depth1 > li:last-child { margin-bottom: 0; }
+/* fork: leaves the bottom of the unit's circle, curving right below its title */
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container:has(> [aria-expanded="true"])::after {
+  content: "";
+  position: absolute;
+  left: calc(-1rem - 1px);
+  width: 0.7rem;
+  top: calc(50% + 0.4rem);
+  bottom: calc(-0.3rem - 2px); /* horizontal sits 0.3rem below the unit title */
+  border-left: 2px solid var(--branch);
+  border-bottom: 2px solid var(--branch);
+  border-bottom-left-radius: 0.6rem;
+}
+/* branch body: fork curve down, run alongside, merge curve back to the trunk */
+#quarto-sidebar ul.sidebar-section.depth1::before {
+  content: "";
+  position: absolute;
+  left: calc(-0.3rem - 1px); /* starts where the fork curve ends */
+  width: 0.9rem;
+  top: 0.3rem;
+  bottom: -0.5rem;
+  border: 2px solid var(--branch);
+  border-left: none;
+  border-radius: 0 0.5rem 0.7rem 0;
+}
+/* merge commit on the trunk */
+#quarto-sidebar ul.sidebar-section.depth1::after {
+  content: "";
+  position: absolute;
+  left: -1.4rem;
+  bottom: calc(-0.5rem - 0.4rem + 1px);
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--trunk);
+  border-radius: 50%;
+  background: #fff;
+  z-index: 1;
+}
+/* merge: straight piece from the branch's bottom curve into the merge commit */
+#quarto-sidebar ul.sidebar-section.depth1 > li:last-child > .sidebar-item-container::after {
+  content: "";
+  position: absolute;
+  left: calc(-2.5rem - 1px);
+  width: 0.7rem;
+  bottom: -0.5rem;
+  border-bottom: 2px solid var(--branch);
+}
+#quarto-sidebar ul.sidebar-section.depth1 .sidebar-item-container::before {
+  left: calc(-1.3rem - 2px); /* centred on the branch line (line centre - 0.4rem) */
+  border-color: var(--branch);
+}
+#quarto-sidebar ul.sidebar-section.depth1 .sidebar-item-container:has(.sidebar-link.active)::before {
+  background: var(--branch);
 }
