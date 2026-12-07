@@ -25,6 +25,8 @@ collaborate with others via GitHub.
     [\[slides\]](https://berd-nfdi.github.io/git-course/slides/1.1-what_is_git.html)
   - 1.2 Tracking Changes
     [\[slides\]](https://berd-nfdi.github.io/git-course/slides/1.2-tracking_changes.html)
+  - 1.3 Three Ways of Using git Locally
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/1.3-three_ways.html)
 - Unit 2: Branches & More
   - 2.1 .gitignore
     [\[slides\]](https://berd-nfdi.github.io/git-course/slides/2.1-gitignore.html)
