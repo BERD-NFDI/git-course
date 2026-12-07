@@ -23,6 +23,7 @@ This is an **online course.** Each week you will:
 - Review the **course materials** for the week
 - Meet with your **accountability buddy*** (15-20 min)
 - Work on the **tasks of the week**
+  - These consist of optional exercises and two mandatory assignments. Each assignment should not take more than 1 - 2 hours to complete.
 - Join the **weekly online meeting** to discuss your progress with the instructor and the other participants (1-1.5 h)
 
 \*Your accountability buddy is a fellow participant you pair up with during the course. You support each other in getting the tasks of the week done.
