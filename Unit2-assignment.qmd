@@ -35,10 +35,10 @@ Start tracking your work and the different files in the repo, including the `.gi
 
 #### Submission
 
-Last, please send an e-mail to [berd-git@simson.io](mailto:berd-git@simson.io) with
+Last, please send an e-mail to [berd-git@simson.io](mailto:berd-git@simson.io) with [berd-academy@stat.uni-muenchen.de](mailto:berd-academy@stat.uni-muenchen.de) in cc ([open pre-filled e-mail](mailto:berd-git@simson.io?cc=berd-academy@stat.uni-muenchen.de&subject=git%2FBERD%3A%20Mid-Point%20Assignment)). Please format the mail as follows:
 
 1. "git/BERD: Mid-Point Assignment" as the subject
-2. A *brief description* of your repository (2-3 sentences): What is the project about, what kind of files are in it, and what did you decide to ignore?
+2. A *brief description* of your repository (2-3 sentences): What is the project about, what kind of files are in it, and what did you decide to ignore? Did you run into any issues? If so, how did you solve them?
 3. Whether your project is *confidential* or whether it *can potentially be discussed in the group* as an example use-case of `git` in research
 
 Please complete the assignment and send the email by the **XXXX**. (TODO)
