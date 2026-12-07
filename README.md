@@ -97,4 +97,4 @@ context of the work of the National Research Data Infrastructure (NFDI)
 Association. NFDI is funded by the Federal Republic of Germany and the
 16 federal states. The BERD@NFDI consortium is supported within NFDI by
 the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) -
-NFDI 27/1-2026, project number 460037581.
+NFDI 27/2 - 460037581 - BERD@NFDI.

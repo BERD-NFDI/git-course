@@ -72,4 +72,4 @@ This repository contains the materials for "Never Lose Your Work (Again): An Int
 
 © Jan Simson, *Never Lose Your Work (Again): An Introduction to Git for Beginners*, 2026. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-This material was prepared within the BERD@NFDI consortium in the context of the work of the National Research Data Infrastructure (NFDI) Association. NFDI is funded by the Federal Republic of Germany and the 16 federal states. The BERD@NFDI consortium is supported within NFDI by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) - NFDI 27/1-2026, project number 460037581.
+This material was prepared within the BERD@NFDI consortium in the context of the work of the National Research Data Infrastructure (NFDI) Association. NFDI is funded by the Federal Republic of Germany and the 16 federal states. The BERD@NFDI consortium is supported within NFDI by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) - NFDI 27/2 - 460037581 - BERD@NFDI.
