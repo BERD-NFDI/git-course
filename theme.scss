@@ -1,0 +1,11 @@
+/*-- scss:defaults --*/
+$link-color: #2b6e40;
+
+/*-- scss:rules --*/
+.navbar-brand .navbar-logo {
+  max-height: 36px;
+}
+
+.navbar {
+  border-bottom: 2px solid $link-color;
+}

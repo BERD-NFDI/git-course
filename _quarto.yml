@@ -45,8 +45,7 @@ book:
 
 format:
   html:
-    theme: flatly
-    linkcolor: "#2b6e40"
+    theme: [flatly, theme.scss]
     css: styles.css
 
 number-depth: 2

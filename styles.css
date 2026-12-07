@@ -1,22 +1,10 @@
-.navbar-brand .navbar-logo {
-  max-height: 36px;
-}
-
-:root {
-  --berd-green: #2b6e40;
-}
-
-.navbar {
-  border-bottom: 2px solid var(--berd-green);
-}
-
 .sidebar-item-toggle {
   display: none;
 }
 
 /* Sidebar as a git commit graph: main trunk + one branch per unit (green-vortex ramp) */
 #quarto-sidebar .sidebar-menu-container > ul {
-  --trunk: var(--berd-green);
+  --trunk: var(--bs-link-color); /* = $link-color from theme.scss */
   --branch: #005c31; /* fallback if a unit is added beyond the four coloured below */
   position: relative;
   padding-left: 1.5rem;
