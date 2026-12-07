@@ -35,19 +35,12 @@ Repository: <https://github.com/CorrelAid/datenguideR/>
 Repository: <https://github.com/CorrelAid/datenguideR/>
 :::
 
-## Forking
-
-- You can easily copy public repositories into your own GitHub account, by `forking` them
-- This way, you get your own remote version of the respository
-  - You can still contribute your changes back to the original repository
-  - The two repositories stay linked on GitHub
-- This happens in GitHub not git
-
 ## Pull Requests (PRs)
 
 - When collaborating with other people, it's often good to review each other's changes
 - This is easiest done by using pull requests
   - You *request* for someone to *pull* your changes
+- Pull requests also tie in nicely with automated checks
 
 ## Pull requests: Overview
 
@@ -90,32 +83,23 @@ Repository: <https://github.com/microsoft/vscode>
 4. Create a pull request on GitHub
 5. Merge the changes by creating a Pull Request
 
-## Addendum: Checking out Remote Branches 🏝️
+## Forking
 
-When collaborating, it can often be the case that you want to checkout a branch from a remote locally (e.g. one created by your colleague).
+- You can easily copy public repositories into your own GitHub account, by `forking` them
+- This way, you get your own remote version of the respository
+  - You can still contribute your changes back to the original repository through a PR
+  - The two repositories stay linked on GitHub
+- This happens in Git*Hub* not git
 
-- First run `git fetch` to get branches
-- Option 1: `git checkout --track <remote>/<branch>`
-- Option 2: `git switch <branch>`
-  - Git switch will try to be smart here and guess that you want the remote branch ✨
+## Practical: Contributing via Fork & PR {.nonincremental background-color="black"}
 
-## Practical: Collaborating via GitHub {.nonincremental background-color="black"}
+This is also how you will submit the [final assignment](../Unit4-assignment.qmd).
 
-1. Form groups of 2 - 3 people (we need exactly 10 teams total)
-2. I will assign a number for each team.
-3. Clone the repository and look up the topic based on your number
-4. One person per team should create a new branch called `team-<your number>`, then `push` it to the remote
-
-## Practical: Collaborating via GitHub (using PRs) {.nonincremental background-color="black"}
-
-1. Write a short section explaining your topic together.
-2. Create a pull request to add your edits to the main repository. The title of the pull request should contain your team number and topic.
-
-## Practical: Collaborating via GitHub (using PRs) {.nonincremental background-color="black"}
-
-1. Review the pull requestion of the next team (by number) and provide feedback.
-    - Use the pull request to discuss
-2. Approve the pull request when you're done and all changes are implemented.
-3. Merge your edits into the repository.
+1. **Fork** <https://github.com/jansim/BERD-course-final-assignment> into your own GitHub account
+2. `clone` your fork to your computer
+3. Create a new file `<your-github-username>.md` with
+    - a link to your repository (if you don't have it yet, use a placeholder)
+    - one or two sentences describing it
+4. On GitHub, open a pull request from your fork to the original repository
 
 {{< include _funding.qmd >}}
