@@ -1,3 +1,7 @@
 .navbar-brand .navbar-logo {
   max-height: 36px;
 }
+
+.navbar {
+  border-bottom: 2px solid var(--bs-link-color);
+}
