@@ -37,7 +37,6 @@ book:
   navbar:
     background: white
     logo: images/Logo_BERD_Academy.png
-    logo-href: https://www.berd-nfdi.de/berd-academy/
 
   page-footer:
     center:
@@ -48,6 +47,9 @@ format:
   html:
     theme: [flatly, theme.scss]
     css: styles.css
+    include-after-body:
+      # Dirty workaround to point the logo at the BERD Academy website as using logo-href will also update the link on the course title
+      text: <script>document.querySelector(".navbar-brand-logo").href = "https://www.berd-nfdi.de/berd-academy/";</script>
 
 number-depth: 2
 
