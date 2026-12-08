@@ -98,13 +98,17 @@
       .filter(function (l) { return l !== '' && l.charAt(0) !== '#'; });
   }
 
-  // `seed` may be a function or a block of commands from YAML.
+  // `seed` may be a function or a block of commands from YAML. With two
+  // computers, `device 2` runs the lines after it on the second one, and
+  // `device 1` switches back.
   function normaliseSeed(seed) {
     if (typeof seed === 'function') return seed;
     var lines = commandLines(seed);
     if (!lines.length) return null;
-    return async function (sb) {
+    return async function (sb, devices) {
       for (var i = 0; i < lines.length; i++) {
+        var dev = /^device\s+([12])$/.exec(lines[i]);
+        if (dev && devices) { sb = devices[dev[1] - 1]; continue; }
         var r = await sb.run(lines[i]);
         if (r.editor) {
           throw new Error('seed command opened an editor: ' + lines[i] + ' — give git commit a message with -m');
@@ -143,6 +147,10 @@
   }
 
   function laneColor(lane) { return LANE_COLORS[lane % LANE_COLORS.length]; }
+
+  // A commit's colour: the commit tree's (set by naming.paint()), so a
+  // branch and its commits look alike in every panel; its lane's otherwise.
+  function commitHue(c) { return c.color || laneColor(c.lane); }
 
   function maxLane(model) {
     return model.commits.reduce(function (m, c) { return Math.max(m, c.lane); }, 0);
@@ -208,7 +216,7 @@
       var refLayouts = (c.refs || []).map(function (r) {
         var label = (r.isHead ? 'HEAD → ' : '') + r.name;
         var w = label.length * (r.isHead ? 7.1 : 6.6) + 14;  // the HEAD label is bold
-        var lay = { label: label, x: tx, w: w, isHead: r.isHead, remote: r.remote };
+        var lay = { label: label, x: tx, w: w, isHead: r.isHead, remote: r.remote, color: r.color };
         tx += w + 6;
         return lay;
       });
@@ -231,7 +239,7 @@
     model.commits.forEach(function (c, i) {
       var cy = cyOf(i), row = rows[i];
       drawNode(svg, c, x(c.lane), cy, 7);
-      row.refLayouts.forEach(function (rl) { drawRef(svg, rl, cy, 20, 7, laneColor(c.lane)); });
+      row.refLayouts.forEach(function (rl) { drawRef(svg, rl, cy, 20, 7, rl.color || commitHue(c)); });
       svgEl('text', { x: row.shaX, y: cy + 4, 'class': 'gs-sha' }, svg, c.short);
       var msg = svgEl('text', { y: cy + 4, 'class': 'gs-msg' }, svg);
       row.lines.forEach(function (line, li) {
@@ -260,7 +268,7 @@
             x2 + ',' + (y2 - (y2 - y1) * 0.45) + ' ' + x2 + ',' + y2;
         svgEl('path', {
           d: d, fill: 'none', 'stroke-width': 2, opacity: 0.55,
-          stroke: laneColor(pi === 0 ? c.lane : model.commits[j].lane)
+          stroke: commitHue(pi === 0 ? c : model.commits[j])
         }, svg);
       });
     });
@@ -269,7 +277,7 @@
   // Outlined in the lane colour over a pale tint of it, as in the commit
   // tree; merge commits stay hollow.
   function drawNode(svg, c, cx, cy, r) {
-    var color = laneColor(c.lane);
+    var color = commitHue(c);
     svgEl('circle', {
       cx: cx, cy: cy, r: r, stroke: color, 'stroke-width': r > 5 ? 2.5 : 2,
       fill: (c.parents || []).length > 1 ? '#FFFFFF' : tint(color, 0.8)
@@ -315,7 +323,7 @@
         var label = (r.isHead ? 'HEAD → ' : '') + r.name;
         var w = label.length * (r.isHead ? 6.5 : 6.1) + 10;
         if (line.length && lx + w > W - 6) { refLines.push(line); line = []; lx = textX; }
-        line.push({ label: label, x: lx, w: w, isHead: r.isHead, remote: r.remote, onRemote: !!onRemote });
+        line.push({ label: label, x: lx, w: w, isHead: r.isHead, remote: r.remote, onRemote: !!onRemote, color: r.color });
         lx += w + 4;
       });
       if (line.length) refLines.push(line);
@@ -341,7 +349,7 @@
       drawNode(svg, c, x(c.lane), cyOf(i), 5);
       row.refLines.forEach(function (l, li) {
         var cy = top + li * (refH + refGap) + refH / 2;
-        l.forEach(function (rl) { drawRef(svg, rl, cy, refH, 5, laneColor(c.lane)); });
+        l.forEach(function (rl) { drawRef(svg, rl, cy, refH, 5, rl.color || commitHue(c)); });
       });
       var ty = top + row.refLines.length * (refH + refGap) + textH / 2 + 4;
       svgEl('text', { x: textX, y: ty, 'class': 'gs-sha' }, svg, c.short);
@@ -465,9 +473,12 @@
              '<div class="gs-chips">' + chips + '</div></div>';
     }
 
-    var nCommits = graph.commits.length;
+    // the commits on the checked-out branch (HEAD's history), not every
+    // commit in the repository
+    var nCommits = branchCommitCount(graph);
     var repoItems = nCommits
-      ? [{ f: nCommits + ' commit' + (nCommits === 1 ? '' : 's'), k: graph.head || 'detached' }]
+      ? [{ f: nCommits + ' commit' + (nCommits === 1 ? '' : 's'), k: graph.head || 'detached',
+           color: commitColor(graph) }]
       : [];
 
     node.innerHTML =
@@ -475,7 +486,63 @@
       '<div class="gs-arrow"><span>git add</span><i class="gs-arrow-g">→</i></div>' +
       col('Staging area', 'what goes in next commit', staged, 'stage') +
       '<div class="gs-arrow"><span>git commit</span><i class="gs-arrow-g">→</i></div>' +
-      col('Repository', 'permanent history', repoItems, 'repo');
+      '<div class="gs-col gs-col-repo">' +
+        '<div class="gs-col-h">History</div>' +
+        miniHistory(graph) +
+        (repoItems.length
+          ? '<div class="gs-chips">' + repoItems.map(function (it) {
+              // tinted and outlined in the branch's colour, like its label in the tree
+              var look = ' style="background:' + tint(it.color, 0.85) + ';box-shadow:inset 0 0 0 1.5px ' + it.color + '"';
+              return '<span class="gs-chip gs-chip-repo" data-col="repo" data-file="' + esc(it.f) + '"' + look + '>' + esc(it.f) +
+                     '<span class="gs-chip-k">' + esc(it.k) + '</span></span>';
+            }).join('') + '</div>'
+          : '') +
+      '</div>';
+  }
+
+  // The History column's graph: the commits HEAD's history runs through,
+  // newest on the left, each drawn like a commit in the tree (a pale circle
+  // outlined in its lane colour, the short hash beneath), joined by a line
+  // to its parent. The line runs on past the last one shown while older
+  // history remains, and the row fades out to the right, so a long history
+  // reads as continuing rather than cut off. A new commit lands in the
+  // leftmost slot and pushes the rest along (see animateStages).
+  var MINI_MAX = 8;
+  function miniHistory(graph) {
+    var byOid = {};
+    graph.commits.forEach(function (c) { byOid[c.oid] = c; });
+    var chain = [], oid = graph.headOid;
+    while (oid && byOid[oid] && chain.length < MINI_MAX) {
+      chain.push(byOid[oid]);
+      oid = byOid[oid].parents[0];
+    }
+    if (!chain.length) {
+      return '<div class="gs-mini gs-mini-empty"><span class="gs-chip gs-chip-empty">no commits yet</span></div>';
+    }
+    return '<div class="gs-mini" aria-label="Recent commits, newest first"><div class="gs-mini-track">' +
+      chain.map(function (c) {
+        var color = commitHue(c);
+        var merge = c.parents.length > 1;
+        // the line to the parent, if the parent exists (a root has none)
+        var edge = c.parents.length && byOid[c.parents[0]]
+          ? '<i class="gs-mini-edge" style="background:' + color + '"></i>' : '';
+        return '<span class="gs-mini-c" data-oid="' + esc(c.oid) + '" title="' + esc(c.short + ': ' + c.message) + '">' +
+          edge +
+          '<i class="gs-mini-dot" style="border-color:' + color + ';background:' + (merge ? '#FFFFFF' : tint(color, 0.8)) + '"></i>' +
+          '<code class="gs-mini-sha">' + esc(c.short) + '</code></span>';
+      }).join('') +
+      '</div></div>';
+  }
+
+  // Where each commit of the History column's graph sits, by oid.
+  function miniRects(node) {
+    var out = {};
+    node.querySelectorAll('.gs-mini-c[data-oid]').forEach(function (c) {
+      var r = chipBox(node, c);
+      r.el = c;
+      out[c.getAttribute('data-oid')] = r;
+    });
+    return out;
   }
 
   // Where each file chip sits, keyed by column and file ("stage:a.txt"): a
@@ -527,24 +594,40 @@
     return Math.min(4, Math.max(0.5, Math.round(z * 100) / 100));
   }
 
+  // What animateStages compares against: every file chip and every commit
+  // in the History column's graph, where they sat before a re-render.
+  function stageRects(node) {
+    return { chips: chipRects(node), mini: miniRects(node) };
+  }
+
   // Show files travelling between the columns after a re-render, so
   // `git add` visibly carries a file from the working directory to the
   // staging area and `git commit` turns the staged files into a commit in
-  // the repository. `before` is chipRects() from just before the render.
+  // the history. `before` is stageRects() from just before the render.
   // Chips that changed column glide across one after another (FLIP), chips
   // that only shifted within a column settle into place, and new ones fade
   // in once the travellers have left. On a commit (`commitColor` is the new
   // commit's lane colour) the staged chips morph together into one commit
   // node, drawn like the nodes in the graph, which then glides into the
-  // repository. A no-op where the Web Animations API is missing, the panel
-  // is hidden, or the reader asked for reduced motion.
+  // History column's leftmost slot while the commits already there slide
+  // one place to the right to make room for it. A no-op where the Web
+  // Animations API is missing, the panel is hidden, or the reader asked for
+  // reduced motion.
   function animateStages(node, before, commitColor) {
     if (!before || typeof node.animate !== 'function') return;
     if (root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!node.getBoundingClientRect().width || !Object.keys(before).length) return;
+    if (!node.getBoundingClientRect().width) return;
+    var chipsBefore = before.chips || {}, miniBefore = before.mini || {};
+    if (!Object.keys(chipsBefore).length && !Object.keys(miniBefore).length) return;
     var now = chipRects(node);
+    var miniNow = miniRects(node);
     var repo = node.querySelector('.gs-chip-repo');
-    var repoBox = repo ? chipBox(node, repo) : null;
+    // the new commit is the newest one shown, and one that was not there
+    var newest = node.querySelector('.gs-mini-c');
+    var newOid = newest && !miniBefore[newest.getAttribute('data-oid')] ? newest.getAttribute('data-oid') : null;
+    var dot = commitColor && newOid ? newest.querySelector('.gs-mini-dot') : null;
+    var target = dot ? chipBox(node, dot) : null;
+    if (target && !target.w) target = null;
     var STAGGER = 40, MAX_STAGGER = 200;
     var claimed = {}, travellers = 0, committing = [];
 
@@ -566,28 +649,32 @@
         { duration: 380, delay: 120, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', fill: 'backwards' });
     }
 
-    Object.keys(before).forEach(function (key) {
-      var old = before[key];
+    Object.keys(chipsBefore).forEach(function (key) {
+      var old = chipsBefore[key];
       var colName = key.slice(0, key.indexOf(':'));
       var file = key.slice(key.indexOf(':') + 1);
+      if (colName === 'repo') return;
       if (now[key]) { settle(now[key].el, old, now[key]); claimed[key] = true; return; }
-      if (colName === 'stage' && commitColor && repoBox) { committing.push(old); return; }
       // across to the other column: `git add` (work -> stage) or back
       var other = (colName === 'work' ? 'stage' : 'work') + ':' + file;
-      if (now[other] && !before[other]) { glide(now[other].el, old, now[other]); claimed[other] = true; }
+      if (now[other] && !chipsBefore[other]) { glide(now[other].el, old, now[other]); claimed[other] = true; return; }
+      // gone into the new commit: staged files, or tracked edits that
+      // `git commit -a` took straight from the working directory
+      if (target) committing.push(old);
     });
 
-    var landed = committing.length ? commitIntoRepo(node, committing, repo, repoBox, commitColor) : 0;
+    var landed = committing.length ? commitIntoRepo(node, committing, target, commitColor) : 0;
+    animateMini(miniBefore, miniNow, newOid, landed);
 
     // newcomers wait until the travellers are under way
     var lastStart = stagger(Math.max(travellers - 1, 0));
     Object.keys(now).forEach(function (key) {
       // the repository chip is relabelled ("3 commits"), not new
-      if (claimed[key] || before[key] || key.indexOf('repo:') === 0) return;
+      if (claimed[key] || chipsBefore[key] || key.indexOf('repo:') === 0) return;
       now[key].el.animate([{ opacity: 0 }, { opacity: 1 }],
         { duration: 360, delay: (committing.length ? 300 : 120) + lastStart, easing: 'ease-out', fill: 'backwards' });
     });
-    if (landed) {
+    if (landed && repo) {
       // the new count fades in as the commit lands
       var ink = (root.getComputedStyle && root.getComputedStyle(repo).color) || '#22384C';
       repo.animate([{ color: 'rgba(0,0,0,0)' }, { color: 'rgba(0,0,0,0)', offset: landed / (landed + 240) }, { color: ink }],
@@ -595,12 +682,39 @@
     }
   }
 
+  // The History column's graph after a re-render: commits that were shown
+  // before slide from where they were (FLIP), commits that are new fade in.
+  // When a commit node is on its way in (`landed` is when it arrives, in
+  // ms), the older commits move aside while it travels, and the new commit
+  // (`newOid`) appears, with its line to the history behind it, just as the
+  // node reaches its slot.
+  function animateMini(before, now, newOid, landed) {
+    Object.keys(now).forEach(function (oid) {
+      var it = now[oid], old = before[oid];
+      if (old) {
+        var dx = old.x - it.x, dy = old.y - it.y;
+        if (!dx && !dy) return;
+        it.el.animate([{ transform: 'translate(' + dx + 'px, ' + dy + 'px)' }, { transform: 'none' }], landed
+          ? { duration: MOVE * 0.8, delay: Math.max(0, landed - MOVE * 0.85), easing: 'cubic-bezier(0.45, 0, 0.25, 1)', fill: 'backwards' }
+          : { duration: 420, delay: 60, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', fill: 'backwards' });
+      } else if (oid === newOid && landed) {
+        it.el.animate([{ opacity: 0 }, { opacity: 0, offset: landed / (landed + 200) }, { opacity: 1 }],
+          { duration: landed + 200, easing: 'ease-out' });
+      } else {
+        it.el.animate([{ opacity: 0 }, { opacity: 1 }],
+          { duration: 360, delay: 120, easing: 'ease-out', fill: 'backwards' });
+      }
+    });
+  }
+
   // The commit half of animateStages: the staged chips (`olds`, chipRects()
   // entries from before the render) become one shape that morphs into a
-  // commit node, a circle drawn like the graph's, and glides into the
-  // repository chip. Returns when, in ms, the node lands.
-  var NODE = 16, MORPH = 480, MOVE = 520;
-  function commitIntoRepo(node, olds, repo, repoBox, color) {
+  // commit node, a circle drawn like the graph's, and glides into `to`, the
+  // new commit's circle in the History column. Returns when, in ms, the
+  // node lands.
+  var MORPH = 480, MOVE = 520;
+  function commitIntoRepo(node, olds, to, color) {
+    var NODE = to.w;
     // one box around all the staged chips, holding copies of them
     var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     olds.forEach(function (o) {
@@ -628,7 +742,7 @@
 
     var total = MORPH + MOVE, formed = MORPH / total, landed = (MORPH + MOVE * 0.85) / total;
     var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-    var tx = repoBox.x + repoBox.w / 2, ty = repoBox.y + repoBox.h / 2;
+    var tx = to.x + to.w / 2, ty = to.y + to.h / 2;
     var ease = 'cubic-bezier(0.45, 0, 0.25, 1)';
     function frame(x, y, w, h, offset, look) {
       return {
@@ -637,14 +751,14 @@
         opacity: look.op, offset: offset, easing: ease
       };
     }
-    var commit = { r: '50%', bg: tint(color, 0.8), ring: 2.5, op: 1 };
+    var commit = { r: '50%', bg: tint(color, 0.8), ring: 2, op: 1 };
     shape.animate([
       frame(cx, cy, x1 - x0, y1 - y0, 0, { r: '4px', bg: 'rgba(0,0,0,0)', ring: 0, op: 1 }),
       // the chips have merged into one block
       frame(cx, cy, (x1 - x0) * 0.8, (y1 - y0) * 0.8, formed * 0.35, { r: '6px', bg: green, ring: 0, op: 1 }),
       frame(cx, cy, NODE, NODE, formed, commit),
       frame(tx, ty, NODE, NODE, landed, commit),
-      frame(tx, ty, NODE, NODE, 1, { r: '50%', bg: tint(color, 0.8), ring: 2.5, op: 0 })
+      frame(tx, ty, NODE, NODE, 1, { r: '50%', bg: tint(color, 0.8), ring: 2, op: 0 })
     ], { duration: total, fill: 'forwards' }).onfinish = function () {
       if (shape.parentNode) shape.parentNode.removeChild(shape);
     };
@@ -655,10 +769,24 @@
     return Math.round(MORPH + MOVE * 0.85);
   }
 
-  // The lane colour of the commit HEAD points at, as the graph draws it.
+  // The colour of the commit HEAD points at, as the commit tree draws it.
   function commitColor(graph) {
     var head = graph.commits.filter(function (c) { return c.oid === graph.headOid; })[0];
-    return laneColor(head ? head.lane : 0);
+    return head ? commitHue(head) : laneColor(0);
+  }
+
+  // How many commits HEAD's history holds: those reachable from it.
+  function branchCommitCount(graph) {
+    var byOid = {}, seen = {}, n = 0, stack = [graph.headOid];
+    graph.commits.forEach(function (c) { byOid[c.oid] = c; });
+    while (stack.length) {
+      var oid = stack.pop();
+      if (!oid || seen[oid] || !byOid[oid]) continue;
+      seen[oid] = true;
+      n++;
+      byOid[oid].parents.forEach(function (p) { stack.push(p); });
+    }
+    return n;
   }
 
   // `el`'s box relative to `node`, in node's own (unscaled) CSS pixels.
@@ -681,23 +809,63 @@
     var g = key ? groups[key] : null;
     if (g) return g;
     g = {
-      sb: root.GitSandboxCore.createSandbox({
-        git: root.git,
-        displayDir: (config.prompt || '~/project').replace(/\s*\$\s*$/, '')
-      }),
+      sb: newSandbox(config),
       seed: null,
+      // the origin's own config, for views to take their layout from
+      origin: null,
       ready: Promise.resolve(),
       undo: [],
-      members: []
+      members: [],
+      // starts the repository over from the seed, from whichever view
+      reset: function () { return g.sb.reset(g.seed); }
     };
     if (key) groups[key] = g;
     return g;
   }
 
+  function newSandbox(config, extra) {
+    return root.GitSandboxCore.createSandbox(Object.assign({
+      git: root.git,
+      displayDir: (config.prompt || '~/project').replace(/\s*\$\s*$/, '')
+    }, extra));
+  }
+
+  // What a view takes from the exercise it shares when it does not set it
+  // itself: the layout, and where the repository lives. The Quarto filter
+  // has already done this for rendered pages; here it covers mount() called
+  // directly, for an origin mounted before its views. A tree in a card of
+  // its own (`tree-view: remote`) belongs to the origin's wrapper, so a
+  // view opens its tree beside the box instead.
+  var INHERITED = ['prompt', 'treeView', 'editor', 'panels', 'panelTabs'];
+  function inherit(config, from) {
+    if (!from) return config;
+    var out = {};
+    Object.keys(config).forEach(function (k) { out[k] = config[k]; });
+    INHERITED.forEach(function (k) {
+      if (out[k] === undefined || out[k] === null) {
+        if (from[k] !== undefined) out[k] = k === 'treeView' && from[k] === 'remote' ? true : from[k];
+      }
+    });
+    return out;
+  }
+
+  var anonCount = 0;
   function mount(selector, config) {
     config = config || {};
     var host = typeof selector === 'string' ? document.querySelector(selector) : selector;
     if (!host) return null;
+    // two computers, or a commit tree of its own beside the box: the box
+    // (or both) are mounted inside a wrapper that holds the rest
+    var world = config._world;
+    if (!world && (config.devices || config.treeView === 'remote') && root.git && root.Buffer) {
+      return mountWorld(host, config);
+    }
+    // a container without an id still needs one of its own, for the input's
+    // label and the reveal.js steps; boxes that share use the given ids
+    if (!host.id) {
+      do { anonCount++; } while (document.getElementById('git-sandbox-' + anonCount));
+      host.id = 'git-sandbox-' + anonCount;
+    }
 
     // isomorphic-git's index code calls a global Buffer. The bundle shipped
     // with this lesson provides one; a bare CDN copy of isomorphic-git does not.
@@ -717,16 +885,22 @@
     // repository: its own title, tasks, terminal and layout, the same files
     // and history.
     var shareKey = config.share ? String(config.share) : null;
-    var group = groupFor(shareKey || host.id || null, config);
-    var isOrigin = !shareKey;
-    var sb = group.sb;
+    var group = world ? world.group : groupFor(shareKey || host.id || null, config);
+    // the second computer, like a view, never seeds: the first one's seed
+    // sets up both
+    var isOrigin = !shareKey && !(world && world.index);
+    if (isOrigin) group.origin = config;
+    else if (shareKey) config = inherit(config, group.origin);
+    var sb = world ? group.sbs[world.index] : group.sb;
     var self = {};
     group.members.push(self);
     var history = [];
     var histIdx = -1;
     var busy = false;
     function setBusy(on) { busy = on; input.disabled = on; }
-    var tasks = normaliseTasks(config.tasks);
+    // two computers share one checklist: a task ticks when its condition
+    // holds on either
+    var tasks = world ? group.tasks : normaliseTasks(config.tasks);
     var seed = normaliseSeed(config.seed);
     // only the origin seeds a shared repository; a view that mounts before
     // its origin starts empty and catches up when the origin arrives
@@ -737,7 +911,9 @@
     // The learngitbranching-style pane: `tree-view: true` shows it beside
     // the box, 'toggle' (the default) puts a button in the header that
     // opens it, and false leaves it out.
-    var treeMode = root.GitSandboxTree ? showMode(config.treeView, 'toggle') : false;
+    // With `tree-view: remote` the tree is drawn into a card the world
+    // holds, outside the box.
+    var treeMode = root.GitSandboxTree && !(world && world.treeSvg) ? showMode(config.treeView, 'toggle') : false;
     var treeOn = treeMode !== false;
     var treeShown = treeMode === true;
     // The editor tab (and with it the tab strip) can be turned off.
@@ -767,7 +943,9 @@
                 '<span class="gs-wtab-dirty" title="Unsaved changes" hidden>●<span class="gs-sr"> (unsaved changes)</span></span></button>' +
             '</div>'
           : '') +
-        '<span class="gs-eyebrow">' + esc(config.title || 'Git sandbox') + '</span>' +
+        // the title is HTML, like task text: the Quarto filter renders its
+        // Markdown, and an embedding page writes HTML directly
+        (config.title ? '<span class="gs-eyebrow">' + config.title + '</span>' : '') +
         '<span class="gs-state"></span>' +
         '<button type="button" class="gs-undo" disabled>Undo</button>' +
         '<button type="button" class="gs-reset">Reset</button>' +
@@ -781,8 +959,8 @@
           '<div class="gs-view" role="tabpanel" data-view="terminal">' +
             '<div class="gs-out" role="log" aria-live="polite" aria-label="Terminal output"></div>' +
             '<form class="gs-input-row" autocomplete="off">' +
-              '<label class="gs-prompt" for="' + (host.id || 'gs') + '-in">' + esc(config.prompt || '~/project $') + '</label>' +
-              '<input class="gs-input" id="' + (host.id || 'gs') + '-in" type="text" spellcheck="false"' +
+              '<label class="gs-prompt" for="' + host.id + '-in">' + esc(config.prompt || '~/project $') + '</label>' +
+              '<input class="gs-input" id="' + host.id + '-in" type="text" spellcheck="false"' +
               ' autocapitalize="off" autocorrect="off" aria-label="Type a git command"' +
               ' placeholder="type a command and press Enter">' +
               (script.length
@@ -900,7 +1078,7 @@
 
     // a long title is cut short to fit the bar; the full one is on hover
     var titleNode = host.querySelector('.gs-head > .gs-eyebrow');
-    titleNode.title = titleNode.textContent;
+    if (titleNode) titleNode.title = titleNode.textContent;
 
     var out = host.querySelector('.gs-out');
     var form = host.querySelector('.gs-input-row');
@@ -928,8 +1106,12 @@
     var vimStatus = host.querySelector('.gs-vim-status');
     // the open vim session, if any: { abandon() }
     var vim = null;
-    var treeScroll = host.querySelector('.gs-tree-scroll');
-    var tree = treeOn ? root.GitSandboxTree.createTreeView(host.querySelector('.gs-tree-svg')) : null;
+    var treeSvg = world && world.treeSvg || (treeOn ? host.querySelector('.gs-tree-svg') : null);
+    var treeScroll = treeSvg && treeSvg.parentNode;
+    // commit names and branch colours, shared by the tree and every graph,
+    // and by both computers, so a commit is C1 wherever it is
+    var naming = world ? group.naming : root.GitSandboxTree.createNaming();
+    var tree = treeSvg ? root.GitSandboxTree.createTreeView(treeSvg, naming) : null;
     // the first drawing after a reset appears at once; later ones animate
     var treeInstant = true;
 
@@ -973,7 +1155,7 @@
         prompt: promptText(),
         histLen: history.length,
         done: tasks.map(function (t) { return !!t._done; }),
-        tree: tree ? tree.snapshot() : null
+        naming: naming.snapshot()
       };
     }
 
@@ -982,7 +1164,7 @@
       sb.restore(snap.core);
       // C-names given out since the snapshot are handed back, so the next
       // commit reuses the undone one's name
-      if (tree) tree.restore(snap.tree);
+      naming.restore(snap.naming);
       out.innerHTML = snap.outHtml;
       out.scrollTop = out.scrollHeight;
       history.length = snap.histLen;
@@ -993,9 +1175,9 @@
     function doUndo() {
       if (!canUndo()) {
         echo(promptText(), 'undo');
-        writeText(undoStack.length
-          ? 'The last change was made in another view of this repository. Undo it there.'
-          : 'Nothing to undo.');
+        writeText(!undoStack.length ? 'Nothing to undo.'
+          : 'The last change was made ' + (world ? 'on the other computer' : 'in another view of this repository') +
+            '. Undo it there.');
         return;
       }
       var entry = undoStack.pop();
@@ -1125,7 +1307,7 @@
         tree.redraw();
       }
     }
-    if (tree) {
+    if (treeOn) {
       if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitTree).observe(host);
       else root.addEventListener('resize', fitTree);
       fitTree();
@@ -1643,12 +1825,15 @@
 
     async function refresh() {
       var graph = await sb.graphModel();
+      // name new commits and colour every commit and branch as the tree does
+      naming.name(graph);
+      naming.paint(graph);
       var isRepo = await sb.isRepo();
       var status = isRepo ? await sb.statusModel()
         : { staged: [], modified: [], untracked: [], deleted: [], stagedDeleted: [], conflicted: [], merging: false, ignored: [] };
       var files = await sb.listFiles();
       var diff = await sb.diffModel();
-      var chipsBefore = chipRects(stagesNode);
+      var chipsBefore = stageRects(stagesNode);
       renderStages(stagesNode, status, graph, files, isRepo);
       // a reset (or the first drawing) appears at once, like the tree
       if (!stagesInstant) {
@@ -1669,12 +1854,13 @@
       if (tree) drawTree(graph);
 
       var remote = await sb.remoteModel(remoteName);
+      if (world) world.drawRemote(remote);
       if (remote) {
         remoteWrap.hidden = false;
         remoteName = remote.name;
         drawRemoteName(remote);
         renderCompactGraph(localSvg, graph);
-        renderCompactGraph(remoteSvg, remote.graph, true);
+        renderCompactGraph(remoteSvg, naming.paint(remote.graph), true);
         lastRemoteGraph = remote.graph;
         lastRemoteGraphW = remoteSvg.clientWidth;
         lastLocalGraphW = localSvg.clientWidth;
@@ -2074,7 +2260,10 @@
     // `initial`: the box is mounting, not being reset by the learner. A
     // view of a shared repository then shows it as it stands instead of
     // starting it over.
-    async function doReset(initial) {
+    // `follow`: the other computer's Reset started everything over, and this
+    // one starts over with it, keeping the repository it set up.
+    async function doReset(initial, follow) {
+      var keep = !!follow || (initial && !isOrigin);
       if (vim) {
         // abandon the commit in progress; the submit waiting on it bows out
         vim.abandon();
@@ -2087,7 +2276,7 @@
       // go too or they re-complete themselves on the very next refresh.
       history.length = 0;
       histIdx = 0;
-      if (!(initial && !isOrigin)) undoStack.length = 0;
+      if (!keep) undoStack.length = 0;
       tasks.forEach(function (t) { t._done = false; t._wasDone = false; });
       selectTab(defaultTab);
       // unsaved drafts belong to the run being thrown away
@@ -2100,16 +2289,20 @@
       fbCreate.hidden = true;
       upLevels = 0;
       expanded = {};
-      if (tree) { tree.reset(); treeInstant = true; }
+      // a follower's names were handed out afresh by the computer that reset
+      if (!follow) {
+        naming.reset();
+        if (tree) { tree.reset(); treeInstant = true; }
+      }
       openCommits = {};
       commitInfo = {};
       stagesInstant = true;
       try {
-        if (initial && !isOrigin) {
+        if (keep) {
           await group.ready;
         } else {
           // a view's Reset starts the shared repository over from its seed
-          var resetting = sb.reset(group.seed);
+          var resetting = group.reset();
           group.ready = resetting.then(function () {}, function () {});
           await resetting;
         }
@@ -2119,8 +2312,16 @@
         return;
       }
       intro.forEach(function (l) { writeText(l); });
+      if (follow) writeText(follow);
       await refresh();
-      if (!(initial && !isOrigin)) notifyViews(initial ? '' : '{y}This repository was reset from another view.{/}');
+      if (keep) return;
+      if (world && !initial) {
+        group.members.forEach(function (m) {
+          if (m !== self) m.follow('{y}Everything was reset from the other computer.{/}');
+        });
+      } else {
+        notifyViews(initial ? '' : '{y}This repository was reset from another view.{/}');
+      }
     }
 
     form.addEventListener('submit', function (e) {
@@ -2403,6 +2604,7 @@
     }
     self.refresh = function () { return ready.then(refresh); };
     self.note = function (text) { writeText(text); };
+    self.follow = function (note) { return ready.then(function () { return doReset(false, note); }); };
 
     return {
       sandbox: sb, refresh: refresh, run: submit, ready: ready, tasks: tasks, tree: tree,
@@ -2414,6 +2616,163 @@
         position: function () { return scriptStep(); }
       }
     };
+  }
+
+  /* ------------------------------- world ----------------------------- */
+
+  var DEVICE_NAMES = ['Your computer', "Colleague's computer"];
+  var ICON_LEFT = icon('M13 8H3M7 4L3 8l4 4');
+  var ICON_RIGHT = icon('M3 8h10M9 4l4 4-4 4');
+  var ICON_SERVER = icon('M2.5 3h11v4h-11zM2.5 9h11v4h-11z');
+
+  // `devices`: two computers, each a box in a laptop, sliding past each
+  // other, that push to and pull from one remote. `tree-view: remote`: the
+  // commit tree in a card of its own beside the box(es), one tree per
+  // computer with the remote's between them. Either works without the other.
+  function mountWorld(host, config) {
+    var names = !config.devices ? [DEVICE_NAMES[0]] : [0, 1].map(function (i) {
+      return (Array.isArray(config.devices) && config.devices[i]) || DEVICE_NAMES[i];
+    });
+    var multi = names.length > 1;
+    var treeOn = config.treeView === 'remote';
+    var T = root.GitSandboxTree;
+
+    var group = groupFor(host.id || null, config);
+    group.naming = T.createNaming();
+    group.tasks = normaliseTasks(config.tasks);
+    group.sbs = multi ? [group.sb, newSandbox(config, { dir: '/project-2', world: group.sb.world })] : [group.sb];
+    // The first computer owns the store: its reset wipes both, then the seed
+    // sets both up again. Every tree starts afresh with it, not only the
+    // resetting computer's.
+    var trees = [];
+    group.reset = function () {
+      trees.forEach(function (t) { if (t) t.reset(); });
+      remoteInstant = true;
+      return group.sb.reset(async function (sb) {
+        if (multi) await group.sbs[1].reset();
+        if (group.seed) await group.seed(sb, multi && group.sbs);
+      });
+    };
+
+    function treeSection(cls, head) {
+      return '<div class="gs-wt ' + cls + '"><div class="gs-wt-head">' + head + '</div>' +
+        '<div class="gs-wt-scroll"><svg class="gs-tree-svg" xmlns="http://www.w3.org/2000/svg" role="img"></svg></div></div>';
+    }
+    function deviceSection(i) {
+      return treeSection('gs-wt-device gs-wt-device-' + (i + 1),
+        '<span class="gs-wt-swatch" aria-hidden="true"></span><span class="gs-eyebrow">' + esc(names[i]) + '</span>');
+    }
+    // the bar above a laptop names it, with a button over to the other one
+    function deviceBar(i) {
+      var to = 1 - i;
+      var btn = '<button type="button" class="gs-device-switch" data-to="' + to + '">' +
+        (to ? esc(names[to]) + ICON_RIGHT : ICON_LEFT + esc(names[to])) + '</button>';
+      return '<div class="gs-device-bar"><span>' + (to ? '' : btn) + '</span>' +
+        '<span class="gs-device-name">' + esc(names[i]) + '</span><span>' + (to ? btn : '') + '</span></div>';
+    }
+
+    host.classList.add('gs-world');
+    host.classList.toggle('gs-multi', multi);
+    host.innerHTML = '<div class="gs-world-row">' +
+      '<div class="gs-world-main"><div class="gs-world-track">' +
+        names.map(function (n, i) {
+          return '<div class="gs-device gs-device-' + (i + 1) + '">' + (multi
+            ? deviceBar(i) + '<div class="gs-laptop"><div class="gs-screen"></div></div>' +
+              '<div class="gs-laptop-base" aria-hidden="true"></div>'
+            : '<div class="gs-screen"></div>') + '</div>';
+        }).join('') +
+      '</div></div>' +
+      (treeOn
+        ? '<div class="gs gs-world-tree" role="complementary" aria-label="Commit trees">' +
+            deviceSection(0) +
+            treeSection('gs-wt-remote', ICON_SERVER + '<span class="gs-eyebrow">origin</span>' +
+              '<span class="gs-wt-note">shared remote</span>') +
+            (multi ? deviceSection(1) : '') +
+          '</div>'
+        : '') +
+      '</div>';
+
+    var devices = [].slice.call(host.querySelectorAll('.gs-device'));
+    var sections = [].slice.call(host.querySelectorAll('.gs-wt-device'));
+    var remoteSec = host.querySelector('.gs-wt-remote');
+    var remoteTree = remoteSec ? T.createTreeView(remoteSec.querySelector('.gs-tree-svg'), group.naming) : null;
+    var remoteInstant = true;
+    if (remoteSec) remoteSec.hidden = true;
+
+    // The remote's branches, drawn as branches: in its own tree they are
+    // not tracking copies of anything.
+    function drawRemote(remote) {
+      if (!remoteTree) return;
+      remoteSec.hidden = !remote;
+      if (!remote) return;
+      remoteTree.update({
+        commits: remote.graph.commits.map(function (c) {
+          return Object.assign({}, c, { refs: c.refs.map(function (r) {
+            return { name: r.name.replace(/^origin\//, '') };
+          }) });
+        }),
+        head: null, detached: false
+      }, remoteInstant);
+      remoteInstant = false;
+      // the newest commits are at the bottom, and are what changed
+      remoteSec.lastChild.scrollTop = remoteSec.lastChild.scrollHeight;
+    }
+
+    var apis = devices.map(function (d, i) {
+      var screen = d.querySelector('.gs-screen');
+      screen.id = (host.id || 'git-sandbox') + '-' + (i + 1);
+      return mount(screen, Object.assign({}, config,
+        // the intro, script and seed belong to the first computer
+        i ? { intro: null, script: null, seed: null } : {},
+        { devices: null, _world: {
+          group: group, index: i, drawRemote: drawRemote,
+          treeSvg: sections[i] ? sections[i].querySelector('.gs-tree-svg') : null
+        } }));
+    });
+    trees = apis.map(function (a) { return a.tree; }).concat(remoteTree || []);
+
+    var tree = host.querySelector('.gs-world-tree');
+    if (tree && typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(function () { trees.forEach(function (t) { if (t) t.redraw(); }); }).observe(tree);
+    }
+
+    // One computer on screen at a time; the other slides in from the side
+    // and is out of reach (inert) until it does.
+    function show(i, focus) {
+      host.classList.toggle('gs-show-2', i === 1);
+      devices.forEach(function (d, k) {
+        d.classList.toggle('is-active', k === i);
+        if (k === i) d.removeAttribute('inert'); else d.setAttribute('inert', '');
+      });
+      sections.forEach(function (s, k) {
+        s.classList.toggle('is-active', multi && k === i);
+        // the other computer's tree is a way over to it
+        var away = multi && k !== i;
+        s.classList.toggle('is-switch', away);
+        if (away) {
+          s.setAttribute('role', 'button');
+          s.setAttribute('tabindex', '0');
+          s.setAttribute('aria-label', 'Switch to ' + names[k]);
+          s.title = 'Switch to ' + names[k];
+        } else {
+          ['role', 'tabindex', 'aria-label', 'title'].forEach(function (a) { s.removeAttribute(a); });
+        }
+      });
+      if (focus) devices[i].querySelector('.gs-device-switch').focus({ preventScroll: true });
+    }
+    host.querySelectorAll('.gs-device-switch').forEach(function (b) {
+      b.addEventListener('click', function () { show(+b.getAttribute('data-to'), true); });
+    });
+    if (multi) sections.forEach(function (s, k) {
+      s.addEventListener('click', function () { if (s.classList.contains('is-switch')) show(k); });
+      s.addEventListener('keydown', function (e) {
+        if (!s.classList.contains('is-switch') || e.target !== s) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(k, true); }
+      });
+    });
+    show(0);
+
+    return Object.assign({}, apis[0], { devices: apis, show: show });
   }
 
   function boot() {

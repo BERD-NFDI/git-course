@@ -20,6 +20,16 @@ local seen_ids = {}
 -- `share:` targets, checked once the whole document has been read, since a
 -- view may come before the exercise it shares
 local shares = {}
+-- the config of every exercise rendered to HTML, by id: written out only
+-- once the whole document has been read, so a view can take its layout
+-- from the exercise it shares wherever that comes in the document
+local configs = {}
+
+-- What a view takes from the exercise it shares when it does not set it
+-- itself: how the box is laid out and where the repository lives. The
+-- exercise itself (title, intro, hints, tasks, done-note, script) is
+-- always the view's own.
+local INHERITED = { 'prompt', 'treeView', 'editor', 'panels', 'panelTabs' }
 
 ------------------------------------------------------------------ messages
 
@@ -116,7 +126,8 @@ end
 local BLOCK_KEYS = {
   id = true, title = true, prompt = true, intro = true, hints = true,
   seed = true, tasks = true, ['done-note'] = true, ['tree-view'] = true,
-  editor = true, panels = true, ['panel-tabs'] = true, share = true, script = true
+  editor = true, panels = true, ['panel-tabs'] = true, share = true, script = true,
+  devices = true
 }
 local PANEL_NAMES = { 'files', 'changes', 'history', 'remote' }
 local TASK_KEYS = { text = true, ['when'] = true, js = true }
@@ -144,8 +155,10 @@ end
 local function build_config(cfg, problems)
   local out = {}
 
-  out.title = markdown_inline(cfg.title or 'Git sandbox')
-  out.prompt = tostring(cfg.prompt or '~/project $')
+  -- no title, no title: the header then holds just the tabs and buttons
+  if cfg.title ~= nil and cfg.title ~= '' then out.title = markdown_inline(cfg.title) end
+  -- left unset, the browser shows ~/project $ (or a view takes its origin's)
+  if cfg.prompt ~= nil and cfg.prompt ~= '' then out.prompt = tostring(cfg.prompt) end
   out.intro = text_lines(cfg.intro)
   out.hints = {}
   for _, h in ipairs(as_array(cfg.hints)) do out.hints[#out.hints + 1] = tostring(h) end
@@ -168,7 +181,8 @@ local function build_config(cfg, problems)
   end
 
   -- another view of an exercise's repository: same files and history, its
-  -- own title, tasks and layout
+  -- own title and tasks, and the layout of that exercise unless it sets
+  -- its own
   if cfg.share ~= nil and cfg.share ~= '' then
     out.share = slugify(cfg.share)
     if out.share == '' then
@@ -180,24 +194,42 @@ local function build_config(cfg, problems)
   end
 
   -- yaml.lua leaves scalars as strings, so spell out what counts as on.
-  -- Returns true, false, 'toggle' (when allowed), or nil if unset or bad.
-  local function switch(key, allow_toggle)
+  -- Returns true, false, one of the `words` allowed besides, or nil if
+  -- unset or bad.
+  local function switch(key, words)
     local raw = cfg[key]
     if raw == nil or raw == '' then return nil end
     local v = tostring(raw):lower()
     if v == 'true' or v == 'yes' or v == 'on' then return true end
     if v == 'false' or v == 'no' or v == 'off' then return false end
-    if allow_toggle and v == 'toggle' then return 'toggle' end
+    for _, w in ipairs(words or {}) do if v == w then return w end end
     problems[#problems + 1] = ('"%s" must be %s, got "%s"'):format(
-      key, allow_toggle and 'true, false or toggle' or 'true or false', tostring(raw))
+      key, table.concat({ 'true', 'false', table.unpack(words or {}) }, ', '):gsub(', ([^,]+)$', ' or %1'),
+      tostring(raw))
     return nil
+  end
+
+  -- two computers sharing one remote: true, or the two computers' names
+  local devices = cfg.devices
+  if is_array(devices) then
+    if #devices ~= 2 then
+      problems[#problems + 1] = ('"devices" lists %d computers; give two names, like ' ..
+        '[Your computer, Gitta\'s computer]'):format(#devices)
+    else
+      out.devices = { tostring(devices[1]), tostring(devices[2]) }
+    end
+  elseif switch('devices') then
+    out.devices = true
+  end
+  if out.devices and out.share then
+    problems[#problems + 1] = '"devices" cannot be combined with "share"'
   end
 
   -- left unset, the browser applies the defaults: tree-view and panels
   -- 'toggle', editor true
-  local tree = switch('tree-view', true)
+  local tree = switch('tree-view', { 'toggle', 'remote' })
   if tree ~= nil then out.treeView = tree end
-  local panels = switch('panels', true)
+  local panels = switch('panels', { 'toggle' })
   if panels ~= nil then out.panels = panels end
   local editor = switch('editor', false)
   if editor ~= nil then out.editor = editor end
@@ -328,11 +360,25 @@ function CodeBlock(el)
 
   add_dependencies()
 
+  -- a stand-in, replaced by the box itself once the whole document has
+  -- been read (see Pandoc below)
+  configs[id] = config
+  return pandoc.Div({}, pandoc.Attr('', { 'gs-pending' }, { ['data-gs-id'] = id }))
+end
+
+-- The HTML for one exercise: its container, and the call that queues it to
+-- be mounted once the scripts have loaded.
+local function render_html(id, config)
+  -- On the page the id gets a prefix, so it never equals the id Pandoc gives
+  -- a heading and its section (which the box would then mount over).
+  id = 'gs-' .. id
+  if config.share then config.share = 'gs-' .. config.share end
   local json = quarto.json.encode(config)
   -- The tree pane needs room beside the box, so let the exercise run on
   -- into the right margin, as Quarto's own wide figures do.
   -- (A tree that opens on demand drops below the box when there is no room.)
-  local classes = config.treeView == true and 'git-sandbox column-page-right' or 'git-sandbox'
+  local wide = config.treeView == true or config.treeView == 'remote'
+  local classes = wide and 'git-sandbox column-page-right' or 'git-sandbox'
   -- On a slide each scripted command gets two reveal.js fragments: the
   -- first types it into the prompt, the second runs it. They sit outside
   -- the box, whose contents the browser replaces when it mounts, and are
@@ -354,13 +400,54 @@ function CodeBlock(el)
   })
 end
 
--- Runs after every block: a `share:` naming no exercise still works (the
--- view starts with an empty repository), but it is almost certainly a typo.
+-- A view's config with the layout options it leaves unset taken from the
+-- exercise it shares. That may itself be a view: then follow the chain,
+-- and share the repository of the exercise at its end.
+local function resolve(id, seen)
+  local config = configs[id]
+  if not config or not config.share or config.__resolved then return config end
+  seen = seen or {}
+  if seen[id] then
+    warn(('exercise "%s" is part of a circle of "share" options; drop "share" from ' ..
+      'the one that should hold the repository'):format(id))
+    return config
+  end
+  seen[id] = true
+  local from = resolve(config.share, seen)
+  local cfg_tree = config.treeView
+  if from then
+    for _, k in ipairs(INHERITED) do
+      if config[k] == nil then config[k] = from[k] end
+    end
+    -- a tree in a card of its own belongs to the shared box's wrapper,
+    -- which a view does not have: an inherited one opens beside the view
+    if cfg_tree == nil and config.treeView == 'remote' then config.treeView = true end
+    -- the repository belongs to the exercise at the end of the chain
+    if from.share then config.share = from.share end
+  end
+  config.__resolved = true
+  return config
+end
+
+-- Runs after every block.
 function Pandoc(doc)
+  -- a `share:` naming no exercise still works (the view starts with an
+  -- empty repository), but it is almost certainly a typo
   for _, sh in ipairs(shares) do
     if not seen_ids[sh.to] then
       warn(('exercise "%s" shares "%s", but no exercise has that id'):format(sh.from, sh.to))
     end
   end
-  return nil
+
+  if next(configs) == nil then return nil end
+  for id in pairs(configs) do resolve(id) end
+  for _, config in pairs(configs) do config.__resolved = nil end
+  return doc:walk({
+    Div = function(div)
+      if not div.classes:includes('gs-pending') then return nil end
+      local id = div.attributes['data-gs-id']
+      if not configs[id] then return nil end
+      return render_html(id, configs[id])
+    end
+  })
 end
