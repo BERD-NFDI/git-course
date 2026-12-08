@@ -108,16 +108,16 @@ devices: [Your computer, Gitta's computer]
 tree-view: remote
 seed: |
   git init
-  echo "The Hobbit" > favorite-books.txt
+  echo "The Golden Compass" > favorite-books.txt
   git add .
   git commit -m "Start the library"
   git remote add origin https://github.com/you/git-intro-example
   git push -u origin main
   device 2
   git clone https://github.com/you/git-intro-example
-  echo "Dune" >> favorite-books.txt
+  echo "Yumi and the Nightmare Painter" >> favorite-books.txt
   git add .
-  git commit -m "Add Dune"
+  git commit -m "Add Yumi"
   echo "Discovering Statistics with R" >> favorite-books.txt
   git add .
   git commit -m "Add Discovering Statistics with R"
