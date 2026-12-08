@@ -10,7 +10,7 @@ If any of these problems sound familiar — or you're just interested in learnin
 
 ## Topics
 
-- What version control is and why it matters
+- What version control is, why it matters and how it can be used in research
 - Tracking changes with git: commits, history and `.gitignore`
 - Having different versions of code with branches and merging them back together
 - Collaborating with others and backing up work via GitHub
