@@ -1,0 +1,135 @@
+---
+title-slide-attributes:
+  data-background-video: ../images/backgrounds/unit_2.mp4
+  data-background-video-loop: "true"
+  data-background-video-muted: "true"
+  data-background-color: black
+title: "Unit 2.4: Merge Conflicts (and More)"
+---
+
+# The Ugly Side of `git`: Merge Conflicts {background-color="black" background-opacity="0.5" background-image="../images/backgrounds/chris-sabor-qlaot0VrqTM-unsplash.jpg"}
+
+::: attribution
+Photo by [Chris Sabor](https://unsplash.com/@chrissabor?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/photos/two-crane-fighting-while-flying-qlaot0VrqTM?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+:::
+
+## What are Merge Conflicts?
+
+- `git` is very smart in the way it combines changes from two branches
+  - **But** there's not always a clear solution
+- If git doesn't know how to merge the two branches, we get a *merge conflict*
+  - Merge conflicts have to be manually resolved (by us)
+
+## How to Get a Merge Conflict 🧨
+
+And how to avoid it.
+
+- Merge conflcits occur when there are edits to the same file (and at the same location) on two different branches
+- If you merge your branches / edits before making more changes, you can avoid conflicts
+
+## Merge Conflicts: Illustration (1)
+
+![The merge conflict arises because both branches change the same line](../images/drawings/merge-conflict.png)
+
+## Merge Conflicts: Illustration (2)
+
+![We could've avoided the merge conflict, by merging main into feature before doing the change on feature](../images/drawings/merge-conflict-prevented.png)
+
+## Resolving Merge Conflicts
+
+- To resolve a merge conflict, we will have to pick one of the two versions
+  - Once a solution is picked for every conflict you can commit the solution and the merge continues / finishes
+- Picking a solution is easiest to do by using GUI tools
+  - Both SourceGit and VSCode have great UIs for this
+
+# DEMO: Resolving merge conflicts in VS Code and SourceGit
+
+# *Practical:* Creating & Resolving a Merge Conflict {background-color="black"}
+
+## Practical: Setup {background-color="black"}
+
+::: {.nonincremental}
+1. Create a new file called `rock_paper_scissors.txt`
+2. Write the rounds 1 to 3 into the file, with empty lines in between e.g.
+
+```text
+Round 1
+
+Round 2
+
+Round 3
+
+End.
+```
+
+3. Commit the file on `main`
+:::
+
+## Practical: Player 1 {background-color="black"}
+
+::: {.nonincremental}
+You're playing rock-paper-scissors against yourself ✊✋✌️
+
+4. Create a new branch called `player-1` and check it out
+    - Double check whether you checked out the correct branch with `git status`
+5. Write Player 1's move (rock, paper or scissors) below each round
+6. Commit Player 1's moves
+:::
+
+## Practical: Player 2 {background-color="black"}
+
+::: {.nonincremental}
+7. Check out the `main` branch again – Player 1's moves are gone
+8. Write Player 2's moves below each round (no peeking! 🙈)
+9. Commit Player 2's moves
+:::
+
+## Practical: The Actual Conflict {background-color="black"}
+
+::: {.nonincremental}
+10. Use `git merge` to merge the `player-1` branch into your `main` branch
+11. Explore the file in the resulting merge conflict
+12. Resolve the merge conflict by writing down the winner of each round
+13. Commit the resolution to finish the merge
+:::
+
+## 🎉 Bonus: Rebasing - The Alternative to Merging
+
+- You can also combine two branches by rebasing them (instead of merging)
+- When rebasing, all extra commits on your current branch will be moved to the target branch
+  - This alters the affected commits ‼️
+  - Leads to a single history
+- Use with caution
+
+```bash
+# You call git rebase e.g. on the feature branch
+git checkout feature
+```
+
+::: attribution
+More Info: <https://www.atlassian.com/git/tutorials/merging-vs-rebasing>
+:::
+
+## 🎉 Rebasing: The Alternative to Merging {background-color="#5cbcfc"}
+
+:::: {.columns}
+
+::: {.column .fragment width="50%"}
+
+Merging
+
+![](../images/screenshots/learngitbranching/merged.png){width=65%}
+
+:::
+
+::: {.column .fragment width="50%"}
+
+Rebasing
+
+![](../images/screenshots/learngitbranching/rebased.png){width=65%}
+
+:::
+
+::::
+
+{{< include _funding.qmd >}}

@@ -11,3 +11,7 @@
 ### 2.3 Branches & Merging {.unnumbered}
 
 *Video coming soon.*
+
+### 2.4 Merge Conflicts (and More) {.unnumbered}
+
+*Video coming soon.*

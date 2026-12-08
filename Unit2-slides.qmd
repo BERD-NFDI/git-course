@@ -17,3 +17,9 @@
 <iframe src="slides/2.3-branches_merging.html" width="100%" height="450" style="border: 1px solid #ccc;" title="2.3 Branches & Merging slides"></iframe>
 
 [Open slides in a new tab](slides/2.3-branches_merging.html){target="_blank"}
+
+### 2.4 Merge Conflicts (and More) {.unnumbered}
+
+<iframe src="slides/2.4-merge_conflicts.html" width="100%" height="450" style="border: 1px solid #ccc;" title="2.4 Merge Conflicts slides"></iframe>
+
+[Open slides in a new tab](slides/2.4-merge_conflicts.html){target="_blank"}

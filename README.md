@@ -34,13 +34,17 @@ collaborate with others via GitHub.
     [\[slides\]](https://berd-nfdi.github.io/git-course/slides/2.2-history.html)
   - 2.3 Branches & Merging
     [\[slides\]](https://berd-nfdi.github.io/git-course/slides/2.3-branches_merging.html)
+  - 2.4 Merge Conflicts
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/2.4-merge_conflicts.html)
 - Unit 3: Collaboration via Github
   - 3.1 What is GitHub?
     [\[slides\]](https://berd-nfdi.github.io/git-course/slides/3.1-what_is_github.html)
   - 3.2 Synching Changes
     [\[slides\]](https://berd-nfdi.github.io/git-course/slides/3.2-synching_changes.html)
-  - 3.3 Markdown
-    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/3.3-markdown.html)
+  - 3.3 Demo & Practical
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/3.3-demo.html)
+  - 3.4 Markdown
+    [\[slides\]](https://berd-nfdi.github.io/git-course/slides/3.4-markdown.html)
 - Unit 4: Advanced Github & Beyond
   - 4.1 Advanced GitHub
     [\[slides\]](https://berd-nfdi.github.io/git-course/slides/4.1-advanced_github.html)

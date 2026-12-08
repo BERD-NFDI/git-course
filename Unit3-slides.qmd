@@ -12,8 +12,14 @@
 
 [Open slides in a new tab](slides/3.2-synching_changes.html){target="_blank"}
 
-### 3.3 Markdown {.unnumbered}
+### 3.3 Demo & Practical {.unnumbered}
 
-<iframe src="slides/3.3-markdown.html" width="100%" height="450" style="border: 1px solid #ccc;" title="3.3 Markdown slides"></iframe>
+<iframe src="slides/3.3-demo.html" width="100%" height="450" style="border: 1px solid #ccc;" title="3.3 Demo & Practical slides"></iframe>
 
-[Open slides in a new tab](slides/3.3-markdown.html){target="_blank"}
+[Open slides in a new tab](slides/3.3-demo.html){target="_blank"}
+
+### 3.4 Markdown {.unnumbered}
+
+<iframe src="slides/3.4-markdown.html" width="100%" height="450" style="border: 1px solid #ccc;" title="3.4 Markdown slides"></iframe>
+
+[Open slides in a new tab](slides/3.4-markdown.html){target="_blank"}

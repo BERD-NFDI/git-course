@@ -124,27 +124,4 @@ seed: |
   git push
 ```
 
-# Demo: Creating a new repository, pulling, pushing  {data-visibility="hidden"}
-
-## Practical: Adding your own repository to Github {background-color="black"}
-
-::: {.nonincremental}
-1. Create a new repository on GitHub with the name `git-intro-example`
-    - Make sure NOT to add a README or any other file when creating it
-2. In the example git repository we've been working in so far, add the just created GitHub repo as a remote
-    - `git remote add origin <URL>`
-3. Push you changes so far to GitHub
-   - `git push -u origin main`
-:::
-
-## Optional Practical: Collaboration {background-color="black"}
-
-::: {.nonincremental}
-1. Form pairs
-2. One person adds the other to their `git-intro-example` repository
-   - Via the GitHub UI (write privileges)
-3. Each, add a new entry to the `library.txt`
-4. Try to provoke a merge conflict
-:::
-
 {{< include _funding.qmd >}}
