@@ -49,7 +49,7 @@ format:
     css: styles.css
     include-after-body:
       # Dirty workaround to point the logo at the BERD Academy website as using logo-href will also update the link on the course title
-      text: <script>document.querySelector(".navbar-brand-logo").href = "https://www.berd-nfdi.de/berd-academy/";</script>
+      text: <script>const logo = document.querySelector(".navbar-brand-logo"); logo.href = "https://www.berd-nfdi.de/berd-academy/"; logo.target = "_blank";</script>
 
 number-depth: 2
 
