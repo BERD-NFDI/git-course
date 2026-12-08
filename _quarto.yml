@@ -37,6 +37,7 @@ book:
   navbar:
     background: white
     logo: images/Logo_BERD_Academy.png
+    logo-href: https://www.berd-nfdi.de/berd-academy/
 
   page-footer:
     center:

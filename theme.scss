@@ -3,9 +3,10 @@ $link-color: #2b6e40;
 
 /*-- scss:rules --*/
 .navbar-brand .navbar-logo {
-  max-height: 36px;
+  max-height: 44px;
 }
 
 .navbar {
+  --bs-navbar-brand-padding-y: 0; // offsets the larger logo
   border-bottom: 2px solid $link-color;
 }
