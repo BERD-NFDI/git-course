@@ -5,6 +5,8 @@ title-slide-attributes:
   data-background-video-muted: "true"
   data-background-color: black
 title: "Unit 3.2: Synchronizing Changes"
+filters:
+  - git-sandbox
 ---
 
 ## Syncing Changes: Overview
@@ -37,6 +39,28 @@ git pull <remote> <branch>
 - You can also run `git fetch` to fetch the latest changes and then `git merge <remote>/branch` to merge them
 - `git fetch` will always fetch the latest changes without doing anything with them (which can be useful)
 
+## Demo: `fetch` vs. `pull`
+
+```git-sandbox
+id: sync-fetch-pull
+prompt: "~/git-example $"
+tree-view: remote
+editor: false
+panels: false
+seed: |
+  git init
+  echo "The Hobbit" > favorite-books.txt
+  git add .
+  git commit -m "Start the library"
+  git remote add origin https://github.com/you/git-intro-example
+  git push -u origin main
+  echo "Dune" >> favorite-books.txt
+  git add .
+  git commit -m "Add Dune"
+  git push
+  rewind 1
+```
+
 ## Getting Changes: `git pull`
 
 - When you run `git pull` for the first time, you will need to choose a default *merge strategy*
@@ -67,6 +91,38 @@ git push
 git push -u <remote> <branch>
 ```
 :::
+
+## Demo: `push`
+
+```git-sandbox
+id: sync-push
+share: sync-fetch-pull
+```
+
+## Two Computers, One Remote: Collaboration ✨
+
+```git-sandbox
+id: sync-two-computers
+prompt: "~/git-intro-example $"
+devices: [Your computer, Gitta's computer]
+tree-view: remote
+seed: |
+  git init
+  echo "The Hobbit" > favorite-books.txt
+  git add .
+  git commit -m "Start the library"
+  git remote add origin https://github.com/you/git-intro-example
+  git push -u origin main
+  device 2
+  git clone https://github.com/you/git-intro-example
+  echo "Dune" >> favorite-books.txt
+  git add .
+  git commit -m "Add Dune"
+  echo "Discovering Statistics with R" >> favorite-books.txt
+  git add .
+  git commit -m "Add Discovering Statistics with R"
+  git push
+```
 
 # Demo: Creating a new repository, pulling, pushing  {data-visibility="hidden"}
 
