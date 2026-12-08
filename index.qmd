@@ -41,3 +41,7 @@ This is an **online course.** Each week you will:
 ## License
 
 The contents of this course are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) unless noted otherwise.
+
+### Funding
+
+Funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under the National Research Data Infrastructure – NFDI 27/2 - 460037581 - BERD@NFDI
