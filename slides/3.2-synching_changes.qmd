@@ -118,9 +118,9 @@ seed: |
   echo "Yumi and the Nightmare Painter" >> favorite-books.txt
   git add .
   git commit -m "Add Yumi"
-  echo "Discovering Statistics with R" >> favorite-books.txt
+  echo "Discovering Statistics Using R" >> favorite-books.txt
   git add .
-  git commit -m "Add Discovering Statistics with R"
+  git commit -m "Add Discovering Statistics Using R"
   git push
 ```
 
