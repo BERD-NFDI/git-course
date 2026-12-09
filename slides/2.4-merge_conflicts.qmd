@@ -118,7 +118,7 @@ More Info: <https://www.atlassian.com/git/tutorials/merging-vs-rebasing>
 
 Merging
 
-![](../images/screenshots/learngitbranching/merged.png){width=65%}
+![](../images/screenshots/learngitbranching/merged.png){width=60%}
 
 :::
 
@@ -126,7 +126,7 @@ Merging
 
 Rebasing
 
-![](../images/screenshots/learngitbranching/rebased.png){width=65%}
+![](../images/screenshots/learngitbranching/rebased.png){width=60%}
 
 :::
 

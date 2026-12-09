@@ -176,6 +176,8 @@ $gv-callouts: (
   .slides section img.r-stretch:has(+ .caption) { margin-bottom: 0; }
   // an inline iframe adds a line box + baseline gap that r-stretch doesn't measure, so it overflows the slide
   .slides section iframe.r-stretch { display: block; margin: 0; }
+  // r-stretch sizes to the full slide width, ignoring the section padding; cap it and keep the image's aspect
+  .slides section .r-stretch { max-width: 100%; object-fit: contain; }
   figcaption, .figure-caption, .quarto-figure figcaption, .slides section caption, .slides section p.caption {
     font-size: 20px; line-height: 1.45; color: $gv-muted; text-align: left; margin-top: 12px;
   }
@@ -220,8 +222,8 @@ $gv-callouts: (
   }
   div.sourceCode pre, pre.sourceCode { background: none; border: 0; margin: 0; box-shadow: none; width: 100% !important; }
   pre code, div.sourceCode pre code {
-    font-family: $font-family-monospace; font-size: 18px; font-weight: 400; line-height: 1.62;
-    padding: 16px 19px; max-height: 470px; background: none; color: $gv-ink;
+    font-family: $font-family-monospace; font-size: 16.5px; font-weight: 400; line-height: 1.62;
+    padding: 16px 19px; max-height: 465px; background: none; color: $gv-ink;
   }
   div.sourceCode pre code { display: block; width: max-content; min-width: 100%; box-sizing: border-box; }
   div.sourceCode pre code > span { display: inline-block; min-width: 100%; }

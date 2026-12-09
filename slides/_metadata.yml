@@ -1,6 +1,8 @@
 subtitle: "Never Lose Your Work (Again): An Introduction to Git for Beginners"
 format:
   green-vortex-revealjs:
+    width: 1120
+    height: 700
     incremental: true
     transition: none
     background-transition: none

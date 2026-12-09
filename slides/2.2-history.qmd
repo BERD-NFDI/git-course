@@ -34,7 +34,7 @@ git log
 # lines 1-9
 ```
 
-You can move up and down with the arrow keys and leave the log view by pressing `q`.
+Scroll with the arrow keys, press `q` to leave the log view.
 
 ## Practical: Seeing History {background-color="black"}
 
