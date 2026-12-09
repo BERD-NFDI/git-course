@@ -105,6 +105,9 @@ Only branches with a shared history can be merged, but this should (almost) alwa
 
 ```git-sandbox
 id: branches-merging
+intro: |
+  We've started writing a list of favorite books.
+  Let's update it using different branches, e.g. remove Sci-Fi books.
 prompt: "~/git-example $"
 tree-view: true
 seed: |

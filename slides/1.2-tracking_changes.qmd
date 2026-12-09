@@ -91,6 +91,8 @@ git status
 
 ```git-sandbox
 id: git-loop
+intro: |
+  Let's start writing a list of foods we like.
 title: Edit, add, commit
 prompt: "~/git-exercise $"
 tree-view: false

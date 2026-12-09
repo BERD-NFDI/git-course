@@ -43,6 +43,9 @@ git pull <remote> <branch>
 
 ```git-sandbox
 id: sync-fetch-pull
+intro: |
+  We're working on a list of favorite books together with a friend.
+  It seems they added one more book while we were away.
 prompt: "~/git-example $"
 tree-view: remote
 panels: false
@@ -102,6 +105,9 @@ share: sync-fetch-pull
 
 ```git-sandbox
 id: sync-two-computers
+intro: |
+  Gitta and you keep a shared list of favorite books on GitHub.
+  Gitta just pushed two new books from the other computer.
 prompt: "~/git-intro-example $"
 devices: [Your computer, Gitta's computer]
 tree-view: remote
