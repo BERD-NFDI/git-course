@@ -45,7 +45,6 @@ git pull <remote> <branch>
 id: sync-fetch-pull
 prompt: "~/git-example $"
 tree-view: remote
-editor: false
 panels: false
 seed: |
   git init
