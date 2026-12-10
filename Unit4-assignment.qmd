@@ -37,6 +37,6 @@ Please submit this assignment the way you could contribute to any public project
 3. Commit and push your changes
 4. Open a pull request from your fork to the original repository
 
-Please complete the assignment by submitting the pull request by **XXXX**. (TODO)
+Please complete the assignment by submitting the pull request by **Tuesday, 30 March 2027**.
 
 Thank you for participating, and lots of success with `git` (and beyond) in the future! 🎉

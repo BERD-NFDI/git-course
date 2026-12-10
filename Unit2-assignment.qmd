@@ -41,6 +41,6 @@ Last, please send an e-mail to [berd-git@simson.io](mailto:berd-git@simson.io) w
 2. A *brief description* of your repository (2-3 sentences): What is the project about, what kind of files are in it, and what did you decide to ignore? Did you run into any issues? If so, how did you solve them?
 3. Whether your project is *confidential* or whether it *can potentially be discussed in the group* as an example use-case of `git` in research
 
-Please complete the assignment and send the email by the **XXXX**. (TODO)
+Please complete the assignment and send the email by **Tuesday, 9 March 2027**.
 
 There is no need to send any files or code.

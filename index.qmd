@@ -27,6 +27,18 @@ This is an **online course.**
 🧑‍💻 After Unit 2 and Unit 4, you are tasked with practical assignments to apply the course's contents to a real project of your own (~1-2 h each max). Each unit also comes with optional practical exercises.
 
 
+## Course Dates
+
+All online sessions will take place from **9:00 – 10:00 am CET**, the meeting link will be shared via email.
+
+- **Tue, 23 February 2027:** Q&A Session, Unit 1
+- **Tue, 2 March 2027:** Q&A Session, Unit 2
+- **Tue, 9 March 2027:** *Break* 🏝️
+- **Tue, 16 March 2027:** Q&A Session, Unit 3
+- **Tue, 23 March 2027:** Q&A Session, Unit 4
+
+Missed the chance to sign up? The BERD Academy regularly runs courses. Find upcoming dates at the [BERD Academy](https://www.berd-nfdi.de/berd-academy/).
+
 ## Prerequisites
 
 - No special skills are required, although computer literacy is of help
