@@ -474,9 +474,14 @@ $gv-callouts: (
 
   // ---------------------------------------------------------------- section slides on the vortex
 
-  .slides section.vortex-section {
-    top: 0 !important; height: 100%; padding: 0 $pad-x !important; color: $gv-night-text;
+  // all section slides centre with flex, not reveal's scrollHeight maths, which absolute
+  // children (e.g. the attribution plugin's full-slide box) throw off
+  .slides section.level1.center {
+    top: 0 !important; height: 100%; padding: 0 $pad-x !important;
     &[style*="display: block"] { display: flex !important; flex-direction: column; justify-content: center; }
+  }
+  .slides section.vortex-section {
+    color: $gv-night-text;
     h1 {
       max-width: 62%; margin: 0; font-size: 76px; line-height: 1.02;
       letter-spacing: -0.025em; color: $gv-night-text;
