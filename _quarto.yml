@@ -56,8 +56,21 @@ format:
     theme: [flatly, theme.scss]
     css: styles.css
     include-after-body:
-      # Dirty workaround to point the logo at the BERD Academy website as using logo-href will also update the link on the course title
-      text: <script>const logo = document.querySelector(".navbar-brand-logo"); logo.href = "https://www.berd-nfdi.de/berd-academy/"; logo.target = "_blank";</script>
+      # Dirty workarounds: point the logo at the BERD Academy website (logo-href would also change the course title link),
+      # and turn the collapsible unit headings in the sidebar into always-open links to the unit's first page (its Overview)
+      text: |
+        <script>
+        const logo = document.querySelector(".navbar-brand-logo"); logo.href = "https://www.berd-nfdi.de/berd-academy/"; logo.target = "_blank";
+        document.querySelectorAll("#quarto-sidebar .sidebar-item-toggle[data-bs-target]").forEach(btn => {
+          const list = document.querySelector(btn.dataset.bsTarget);
+          list.classList.add("show");
+          const link = document.createElement("a");
+          link.href = list.querySelector("a").href;
+          link.className = "sidebar-item-text sidebar-link";
+          link.append(btn.querySelector(".menu-text"));
+          btn.replaceWith(link);
+        });
+        </script>
 
 number-depth: 2
 

@@ -17,10 +17,6 @@
   bottom: -0.5rem; /* reach the last merge commit */
   border-left: 2px solid var(--trunk);
 }
-/* last unit collapsed: no merge commit below it, so end the trunk at its circle */
-#quarto-sidebar .sidebar-menu-container > ul:has(> li:last-child [aria-expanded="false"])::before {
-  bottom: 0.9rem;
-}
 #quarto-sidebar .sidebar-menu-container > ul > li:nth-child(2) { --branch: #7be091; }
 #quarto-sidebar .sidebar-menu-container > ul > li:nth-child(3) { --branch: #2fb26a; }
 #quarto-sidebar .sidebar-menu-container > ul > li:nth-child(4) { --branch: #2b6e40; }
@@ -56,7 +52,7 @@
 /* last item ends flush with the list, so the merge segment below can be placed from it */
 #quarto-sidebar ul.sidebar-section.depth1 > li:last-child { margin-bottom: 0; }
 /* fork: leaves the bottom of the unit's circle, curving right below its title */
-#quarto-sidebar .sidebar-item-section > .sidebar-item-container:has(> [aria-expanded="true"])::after {
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container::after {
   content: "";
   position: absolute;
   left: calc(-1rem - 1px);
