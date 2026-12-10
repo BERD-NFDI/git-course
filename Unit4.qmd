@@ -14,14 +14,16 @@ Continue working in your `git-intro-example` repository on GitHub.
 5. Merge the changes via the pull request on GitHub
 6. Pull the merged changes into your local `main` branch
 
-#### Collaborating via Pull Requests (with your Accountability Buddy)
+#### Collaborating via Pull Requests (in Pairs)
+
+Pair up with another participant from the course for this exercise (e.g. during the Q&A session).
 
 1. One of you adds the other as a collaborator to their `git-intro-example` repository (if you have not done so already in Unit 3)
 2. Each of you picks a git topic from the course (e.g. branches, `.gitignore`, merge conflicts) and creates a new branch for it
     - If the branch was created by someone else, use `git fetch` and `git switch <branch>` to check it out locally
 3. On your branch, write a short section explaining your topic in the `README.md`
 4. Push your branch and create a pull request. The title of the pull request should contain your topic.
-5. Review the pull request of your buddy and provide feedback
+5. Review the pull request of your partner and provide feedback
     - Use the pull request to discuss
 6. Approve the pull request when you're done and all changes are implemented
 7. Merge the edits into the repository (you may have to resolve a merge conflict along the way!)

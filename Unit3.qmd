@@ -40,7 +40,9 @@ Examples of READMEs for inspiration:
 - <https://github.com/microsoft/vscode>
 - <https://github.com/iterative/dvc>
 
-#### Optional: Collaboration (with your Accountability Buddy)
+#### Optional: Collaboration (in Pairs)
+
+Pair up with another participant from the course for this exercise (e.g. during the Q&A session).
 
 1. One of you adds the other to their `git-intro-example` repository
     - Via the GitHub UI (Settings → Collaborators, with write privileges)
